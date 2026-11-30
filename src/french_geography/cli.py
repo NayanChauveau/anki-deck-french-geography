@@ -7,6 +7,7 @@ import urllib.request
 from pathlib import Path
 
 from french_geography.build import build, build_packages, maps, preview
+from french_geography.engrami import build_engrami
 from french_geography.project import load
 from french_geography.schema import CatalogFile, DepartmentCatalog, PlaceCatalog, RuleFile
 
@@ -69,11 +70,11 @@ def main():
                 )
             )
         elif args.command == "build":
-            for path in build_packages(
-                project,
-                args.out or defaults["build"],
-                args.lang or "all",
-            ):
+            out = args.out or defaults["build"]
+            for path in build_packages(project, out, args.lang or "all"):
+                print(path)
+            # The same notes in the Engrami format (<out>/engrami/<lang>/deck.json).
+            for path in build_engrami(project, out / "engrami", args.lang or "all"):
                 print(path)
         elif args.command == "push":
             path = build(project, args.out or root / "dist")
