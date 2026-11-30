@@ -8,6 +8,8 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      HAS_ENGRAMI_TOKEN: ${{ secrets.ENGRAMI_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -23,7 +25,25 @@ jobs:
             maps-${{ runner.os }}-${{ runner.arch }}-
       - run: make check
       - run: make preview
+      - name: Set the Engrami deck version
+        run: |
+          committed="$(TZ=UTC git show -s --format=%cd --date=format-local:%Y-%m-%dT%H:%M:%SZ HEAD)"
+          echo "ENGRAMI_VERSION=${committed}+${GITHUB_SHA::7}" >> "$GITHUB_ENV"
       - run: make build
+      - name: Check the Engrami deck
+        uses: NayanChauveau/engrami/action@v0
+        with:
+          command: check
+          path: dist/engrami
+      - name: Publish to engrami.app
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && env.HAS_ENGRAMI_TOKEN == 'true'
+        uses: NayanChauveau/engrami/action@v0
+        env:
+          ENGRAMI_TOKEN: ${{ secrets.ENGRAMI_TOKEN }}
+        with:
+          command: publish
+          path: dist/engrami
+          hub-url: https://engrami.app
       - uses: actions/upload-artifact@v4
         with:
           name: french-geography
