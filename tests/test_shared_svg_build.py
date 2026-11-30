@@ -220,8 +220,9 @@ def test_cli_build_and_push_use_the_same_production_renderer(tmp_path, monkeypat
         return []
 
     monkeypatch.setattr(cli, "build_packages", capture)
+    monkeypatch.setattr(cli, "build_engrami", capture)
     cli.main()
-    assert selected == [(tmp_path / "dist", "all")]
+    assert selected == [(tmp_path / "dist", "all"), (tmp_path / "dist/engrami", "all")]
     package = tmp_path / "dist/french-geography-fr.apkg"
     monkeypatch.setattr("sys.argv", ["french-geography", "push", "--root", str(tmp_path)])
     monkeypatch.setattr(cli, "build", lambda project, out: package)
