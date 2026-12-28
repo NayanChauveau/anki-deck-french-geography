@@ -1,5 +1,7 @@
 # French Geography — Anki
 
+[![Follow on Engrami](https://engrami.app/badge/nayan/french-geography.svg)](https://engrami.app/en/d/nayan/french-geography)
+
 Learn to place French rivers, departments, cities and landscapes on a map — and
 remember them with Anki. **Over 1,000 cards**, available as complete English and
 French editions, with maps included in every package.
