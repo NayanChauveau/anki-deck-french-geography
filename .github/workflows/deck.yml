@@ -47,12 +47,6 @@ jobs:
           path: |
             dist/*.apkg
             build/preview/
-      - uses: actions/checkout@v4
-        with:
-          repository: NayanChauveau/anki-deck-manager
-          ref: b58df24ee3c3a0851ba04dae466f1ce334f59811
-          path: .compat/anki-deck-manager
-      - run: uv run --frozen python scripts/check_deck_manager.py --deck-manager .compat/anki-deck-manager
 
   # Only this job may ask GitHub for its identity (id-token: write): engrami.app then shows the
   # version as "Verified source". It checks nothing out and runs no build step.
@@ -76,28 +70,3 @@ jobs:
           command: publish
           path: dist
           hub-url: https://engrami.app
-
-  release:
-    name: Publish versioned release
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    concurrency:
-      group: publish-versioned-release
-      cancel-in-progress: false
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-      - uses: actions/download-artifact@v4
-        with:
-          name: french-geography
-          path: release
-      - name: Publish the next patch release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: >-
-          python3 scripts/publish_release.py
-          --package-dir release/dist

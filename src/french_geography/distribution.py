@@ -51,6 +51,3 @@ def load_registry(root: Path = ROOT) -> dict:
                 raise ValueError(f"Invalid or duplicate Anki identity: {identity}")
             identities.add(identity)
     return registry
-
-
-PACKAGES = {code: (item["filename"], item["label"]) for code, item in load_registry().items()}

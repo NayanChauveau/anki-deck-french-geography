@@ -2,20 +2,12 @@
 
 [![Follow on Engrami](https://engrami.app/badge/nayan/french-geography.svg)](https://engrami.app/en/d/nayan/french-geography)
 
-You can also [follow this deck on Engrami](https://engrami.app/en/d/nayan/french-geography)
-to see its page, its changes and new versions.
-
 Learn to place French rivers, departments, cities and landscapes on a map — and
 remember them with Anki. **Over 1,000 cards**, available as complete English and
 French editions, with maps included in every package.
 
-**Designed to be installed and kept up to date with
-[Deck Manager](https://github.com/NayanChauveau/anki-deck-manager)**, the Anki add-on that
-tracks this deck’s releases and offers updates inside Anki. Install your preferred
-edition once, then let Deck Manager check for new versions.
-
-**[Get Deck Manager on AnkiWeb](https://ankiweb.net/shared/info/932198090)** ·
-**[Browse deck releases](https://github.com/NayanChauveau/anki-deck-french-geography/releases/latest)**
+**Install it and keep it up to date with [Engrami](https://engrami.app/en/d/nayan/french-geography)**:
+the Engrami add-on follows the deck and brings each new version into Anki, note by note.
 
 ## What you’ll learn
 
@@ -37,53 +29,19 @@ so you practise finding a place as well as naming it.
 Choose the language you want to study in. Both editions cover the same geography;
 they can also coexist in one Anki collection.
 
-## Install with Deck Manager — recommended
+## Install with Engrami
 
-You’ll need **Anki Desktop 26.09 or later** to use Deck Manager.
+1. In Anki, choose **Tools → Add-ons → Get Add-ons**, paste the code of the
+   [Engrami add-on](https://ankiweb.net/shared/info/33416300), **`33416300`**,
+   then restart Anki.
+2. Open the deck’s [page on Engrami](https://engrami.app/en/d/nayan/french-geography) and
+   follow it. Or, in Anki, open **Tools → Engrami → Add**, paste
+   `https://github.com/NayanChauveau/anki-deck-french-geography`, and choose the English or
+   French edition.
 
-1. Open [Deck Manager on AnkiWeb](https://ankiweb.net/shared/info/932198090)
-   and copy the add-on code: **`932198090`**. In Anki, choose
-   **Tools → Add-ons → Get Add-ons**, paste the code, confirm, then restart Anki.
-2. Open **Tools → Deck Manager**.
-3. Paste the download link for your preferred edition and confirm the import.
-
-These published links are ready to paste into Deck Manager:
-
-**English edition**
-
-```text
-https://github.com/NayanChauveau/anki-deck-french-geography/releases/download/v0.1.3/french-geography-en.apkg
-```
-
-**Édition française**
-
-```text
-https://github.com/NayanChauveau/anki-deck-french-geography/releases/download/v0.1.3/french-geography-fr.apkg
-```
-
-These are working starting versions; Deck Manager will offer newer releases when
-available. To start directly with the newest version, open the
-[latest deck release](https://github.com/NayanChauveau/anki-deck-french-geography/releases/latest),
-then copy the link address of the `.apkg` asset for your language.
-Paste that **versioned file link** into Deck Manager, rather than the release page URL.
-
-### Keeping your deck up to date
-
-Deck Manager checks for new versions at Anki startup, at most once every 24 hours.
-When an update is available, choose **Import update** or postpone it with **Later**.
-You can also use **Check** in Deck Manager whenever you like.
-
-Updates open Anki’s usual import dialog, so you stay in control of the import.
-The deck keeps stable note identities so existing notes can be updated; your Anki
-import settings determine how updates are applied. No GitHub account or token is
-needed.
-
-## Prefer a manual download?
-
-Download `french-geography-en.apkg` or `french-geography-fr.apkg` from the
-[latest release](https://github.com/NayanChauveau/anki-deck-french-geography/releases/latest),
-then import it in Anki with **File → Import**. All map images are bundled.
-With manual installation, you’ll need to check for new releases yourself.
+Each push to `main` publishes a new version on Engrami. In **Tools → Engrami**, **Check**
+looks for updates and **Apply** brings them in. The deck keeps stable note identities, so
+existing notes are updated and your review history stays.
 
 ## Sources and coverage
 
@@ -93,8 +51,8 @@ licences and transformations are recorded in [the source registry](geo/sources.y
 Schematic relief boundaries are identified in the explanations.
 
 This is a growing learning deck, with a selection of geographic features rather
-than an exhaustive atlas. Published packages reflect their release; the source
-repository may already contain additions awaiting publication.
+than an exhaustive atlas. Each version on Engrami reflects the `main` branch at the time it
+was published.
 
 ## Contribute
 
@@ -122,8 +80,8 @@ Normal builds use pinned local geographic inputs and need no geographic download
 Editorial content lives in `catalog/`, generation rules in `cards/`, translations
 in `locales/`, and prepared geography in `geo/features/`. To learn how to extend
 the deck, see [cartography](docs/CARTOGRAPHY.md),
-[localization](docs/LOCALIZATION.md), [stable Anki IDs](docs/ANKI_IDS.md),
-[distribution](docs/DECK_MANAGER.md) and the [roadmap](docs/ROADMAP.md).
+[localization](docs/LOCALIZATION.md), [stable Anki IDs](docs/ANKI_IDS.md) and the
+[roadmap](docs/ROADMAP.md).
 
 ## Licence
 

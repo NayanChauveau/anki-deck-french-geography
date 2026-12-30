@@ -50,8 +50,8 @@ merely to make their technical spelling English.
 
 `locales/languages.json` registers the build order, stable filename, release label,
 GUID namespace, note suffix, model ID and theme deck IDs for each language. It is
-standard-library JSON so the release publisher can read it without installing the
-build environment. IDs are assigned explicitly and collisions are rejected.
+standard-library JSON so scripts can read it without installing the build
+environment. IDs are assigned explicitly and collisions are rejected.
 
 The two published filenames and all published French/English identities are
 preserved. Note IDs are derived uniformly from canonical rule/feature IDs and the
@@ -67,9 +67,8 @@ registered language suffix. No individual note has special identity or migration
 3. Run `make check`, then `uv run --frozen french-geography build --lang <code>` and
    inspect the package. `uv run --frozen french-geography preview --lang <code>
    --out build/preview-<code>` provides a localized gallery.
-4. Build all registered languages with `make build`. CI uploads `dist/*.apkg` and
-   the publisher requires exactly one package per registered language. Deck Manager's
-   compatibility check also obtains its asset list from the registry.
+4. Build all registered languages with `make build`. CI uploads `dist/*.apkg` as a
+   build artifact.
 
 No Python language branch or duplicated geographic input is required. A regression
 test registers a private third-locale fixture using data files only, then verifies

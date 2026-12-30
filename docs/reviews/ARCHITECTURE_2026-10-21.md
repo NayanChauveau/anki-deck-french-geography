@@ -239,7 +239,7 @@ to be done once their order is agreed.
 
 ## Deck Manager compatibility and validation limits
 
-The additional check is detailed in [DECK_MANAGER.md](../DECK_MANAGER.md).
+The additional check was detailed in `docs/DECK_MANAGER.md` (removed on 30 December 2026).
 It uses the real Deck Manager code, not a reimplementation of its rules.
 The 67 tests of its checkout `b58df24ee3c3a0851ba04dae466f1ce334f59811` pass.
 

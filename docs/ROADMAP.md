@@ -92,7 +92,8 @@ notes left over from identifier changes may remain there.
 - [ ] Extend the factual review to the next explanations and series.
 - [ ] Improve some incomplete river lines, notably the Rhine and the Saône.
 - [ ] Check credits and redistribution obligations before public release.
-- [ ] Configure and test the publication of releases.
+- [x] Configure and test the publication of releases. Superseded: Engrami publishes each
+  push to `main` (30 December 2026).
 
 An import that responded without error is not a visual check of every card,
 nor confirmation that a sync has finished on every device.
@@ -460,10 +461,12 @@ tests that merely copy the implementation.
 
 - [ ] Define the licences of the code and of the editorial content, separate from the data licences.
 - [ ] Define the public name, the subdecks and the first released version.
-- [ ] Configure releases from main and versioned releases on tags.
+- [x] Configure releases from main and versioned releases on tags. Superseded: GitHub
+  releases were removed on 30 December 2026; Engrami publishes each push to `main`.
 - [ ] Publish the package, a gallery or accessible preview, release notes and data provenance.
 - [ ] Document installation, updates and error reporting.
-- [ ] Check the release workflow on a real case before announcing it as working.
+- [x] Check the release workflow on a real case before announcing it as working.
+  Superseded by Engrami publishing (30 December 2026).
 
 ## 16. Definition of done for a batch
 
@@ -559,7 +562,8 @@ content ideas, not tasks for the next sequence.
 The priority is consolidating the existing work: see the
 [architecture review](reviews/ARCHITECTURE_2026-10-21.md). Compatibility with
 Deck Manager is checked locally; the versioned release workflow is prepared,
-but a publication from a tag remains to be tested. See [DECK_MANAGER.md](DECK_MANAGER.md).
+but a publication from a tag remains to be tested. See `docs/DECK_MANAGER.md` (removed on
+30 December 2026).
 Content commit `7353175` is pushed to `origin/main`. The review and the
 Deck Manager additions are separate from the content batch.
 
@@ -658,3 +662,12 @@ How it works and its limits: [cartography](CARTOGRAPHY.md).
 - [x] Refine the palette and line weights; add legible white-ringed point markers.
 - [x] Compress the APKG archive using standard ZIP deflate.
 - [x] Keep preparation separate from offline builds and retain stable Anki identities.
+
+### GitHub releases removed (30 December 2026)
+
+- [x] Remove the `release` job, `scripts/publish_release.py` and its tests. The deck is
+  installed and updated with the Engrami add-on; each push to `main` publishes a new
+  version on [engrami.app](https://engrami.app/en/d/nayan/french-geography).
+- [x] Point the README install section to Engrami, without release or `.apkg` links.
+- [x] Remove the Deck Manager compatibility check (`scripts/check_deck_manager.py` and its CI
+  step) and `docs/DECK_MANAGER.md`: they belonged to the old install flow.
