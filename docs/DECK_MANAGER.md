@@ -52,7 +52,7 @@ CI contre la révision épinglée. Actualiser cette révision demande de rejouer
 
 ## Publication automatique sur main
 
-Comme sur WSET 3, `.github/workflows/check.yml` teste et construit le paquet sur les
+Comme sur WSET 3, `.github/workflows/deck.yml` teste et construit le paquet sur les
 pull requests et les pushes de `main`. Sur un push de `main` uniquement, le job
 `release` attend le succès de ces contrôles, récupère leur artefact et publie le
 paquet exact construit depuis ce commit.

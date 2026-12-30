@@ -11,23 +11,23 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_release_waits_for_checks_and_uses_the_uploaded_package():
-    workflow = yaml.safe_load((ROOT / ".github/workflows/check.yml").read_text())
+    workflow = yaml.safe_load((ROOT / ".github/workflows/deck.yml").read_text())
     release = workflow["jobs"]["release"]
-    assert release["needs"] == "check"
+    assert release["needs"] == "build"
     assert release["if"] == "github.event_name == 'push' && github.ref == 'refs/heads/main'"
     assert release["concurrency"]["cancel-in-progress"] is False
     assert release["permissions"]["contents"] == "write"
-    upload = next(
-        step["with"]
-        for step in workflow["jobs"]["check"]["steps"]
-        if step.get("uses", "").startswith("actions/upload-artifact@")
-    )
     download = next(
         step["with"]
         for step in release["steps"]
         if step.get("uses", "").startswith("actions/download-artifact@")
     )
-    assert upload["name"] == download["name"]
+    upload = next(
+        step["with"]
+        for step in workflow["jobs"]["build"]["steps"]
+        if step.get("uses", "").startswith("actions/upload-artifact@")
+        and step["with"]["name"] == download["name"]
+    )
     args = shlex.split(release["steps"][-1]["run"])
     assert args[-2:] == ["--package-dir", "release/dist"]
     assert "dist/*.apkg" in upload["path"].splitlines()
