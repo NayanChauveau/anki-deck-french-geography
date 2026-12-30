@@ -1,602 +1,602 @@
 # Ultimate French Geography — roadmap
 
-Document de référence pour la progression du contenu et du moteur.
-Mise à jour : 21 octobre 2026.
+Reference document for the progress of the content and the engine.
+Updated: 21 October 2026.
 
-Les cases cochées décrivent des fonctions implémentées ou des vérifications réalisées.
-Les autres éléments sont des travaux à venir, sans date de livraison annoncée.
-Les listes d’objets ci-dessous sont des sélections candidates à valider, pas des
-inventaires déjà présents dans le deck ni des objectifs d’exhaustivité.
+Checked boxes describe features that are implemented or checks that were carried out.
+The other items are future work, with no announced delivery date.
+The lists of objects below are candidate selections to be validated, not
+inventories already present in the deck, nor targets of completeness.
 
 ## 1. Ambition
 
-Construire une carte mentale solide de la France : reconnaître les lieux, savoir
-les situer et comprendre leurs relations. Couvrir progressivement géographie
-administrative, physique et humaine, en métropole comme en outre-mer.
+Build a solid mental map of France: recognise places, know where they
+are and understand how they relate. Cover administrative, physical and human
+geography step by step, in metropolitan France as in overseas France.
 
-Le nom « Ultimate » désigne la richesse et la cohérence du parcours. Le nombre de
-cartes n’est pas un objectif en soi. Une nouvelle série doit apporter des repères
-utiles, lisibles et vérifiables, avec une charge de révision raisonnable.
+The name "Ultimate" refers to the richness and consistency of the course. The number of
+cards is not a goal in itself. A new series must bring landmarks that are
+useful, legible and verifiable, with a reasonable review load.
 
-### Principes pédagogiques
+### Learning principles
 
-- Une question doit demander un rappel clairement défini.
-- Privilégier les repères durables et les grandes relations géographiques.
-- Commencer par les grands ensembles, puis ajouter leurs détails.
-- Relier les éléments : ville → département → région ; rivière → affluent ou exutoire.
-- Activer les sens de rappel utiles, sans multiplier automatiquement toutes les permutations.
-- Distinguer un lieu, une zone, une relation et un ordre de grandeur.
-- Garder les explications courtes, sous l’image, avec une référence adaptée au fait expliqué.
-- Préférer les ordres de grandeur aux populations ou altitudes exactes systématiques.
-- Documenter les ambiguïtés : limites approximatives, noms historiques, homonymes et statuts.
+- A question must ask for a clearly defined recall.
+- Favour lasting landmarks and the main geographic relations.
+- Start with the large units, then add their details.
+- Link the items: city → department → region; river → tributary or outlet.
+- Enable the useful recall directions, without automatically multiplying every permutation.
+- Distinguish a place, an area, a relation and an order of magnitude.
+- Keep explanations short, below the image, with a reference suited to the fact explained.
+- Prefer orders of magnitude to systematic exact populations or elevations.
+- Document ambiguities: approximate boundaries, historical names, homonyms and statuses.
 
-### Familles de cartes
+### Card families
 
-| Famille | Exemple | Présentation attendue |
+| Family | Example | Expected presentation |
 | --- | --- | --- |
-| Reconnaître | Zone ou point → nom | Cible surlignée sans étiquette ; réponse au verso |
-| Situer | Nom → position | Fond sans surbrillance au recto ; même cadre avec cible au verso |
-| Identifier un code | Département surligné → numéro | Nom et code affichés au verso |
-| Relier | Ville → département ; rivière → cours d’eau rejoint | Question textuelle ou carte avec contexte adapté |
-| Comprendre | Massif → sommet repère ; fleuve → bassin | Relation courte accompagnée d’une explication sourcée |
-| Estimer | Sommet → ordre de grandeur d’altitude | Réponse adaptée à l’objectif, sans précision inutile |
+| Recognise | Area or point → name | Highlighted target without a label; answer on the back |
+| Locate | Name → position | Background without highlight on the front; same frame with the target on the back |
+| Identify a code | Highlighted department → number | Name and code shown on the back |
+| Relate | City → department; river → river it joins | Text question or map with suitable context |
+| Understand | Massif → landmark peak; river → basin | Short relation with a sourced explanation |
+| Estimate | Peak → order of magnitude of elevation | Answer suited to the goal, without needless precision |
 
-Les cartes de localisation actuelles se révisent mentalement ou en pointant la zone,
-puis en comparant au verso. Elles ne comportent pas de clic interactif ni de correction
-automatique. Ces possibilités seraient un chantier distinct.
+The current location cards are reviewed mentally or by pointing at the area,
+then comparing with the back. They have no interactive click and no automatic
+grading. These options would be a separate project.
 
-## 2. État réel du projet
+## 2. Actual state of the project
 
-### Contenu disponible
+### Available content
 
-- [x] 32 cartes d’identification de cours d’eau et six relations affluent → cours d’eau rejoint.
-- [x] Catalogue des 101 départements, avec nom, code texte et géométrie associée.
-- [x] 303 cartes départementales : nom → position, position → nom, position → numéro.
-- [x] Verso des questions de numéro : nom et code, par exemple « Ain (01) ».
-- [x] Ordre départemental par lots de dix : dix localisations, dix noms, dix numéros (dernier lot de onze).
-- [x] Autres sens du triangle implémentés, mais désactivés : nom → code, code → nom, code → position.
-- [x] Vues locales ultramarines et vue francilienne avec encart métropolitain.
+- [x] 32 river identification cards and six tributary → river-it-joins relations.
+- [x] Catalogue of the 101 departments, with name, text code and linked geometry.
+- [x] 303 department cards: name → position, position → name, position → number.
+- [x] Back of the number questions: name and code, for example "Ain (01)".
+- [x] Department order in batches of ten: ten locations, ten names, ten numbers (last batch of eleven).
+- [x] Other directions of the triangle implemented, but disabled: name → code, code → name, code → position.
+- [x] Local overseas views and an Île-de-France view with a metropolitan inset.
 
-- [x] 148 cartes régionales et relations département → région, à partir du COG 2025.
-- [x] 437 cartes urbaines : 113 communes, dont les 101 chefs-lieux, et relations départementales.
-- [x] Sept zones de relief, dont deux schémas explicitement signalés ; quatorze cartes de localisation.
-- [x] Quatre sommets repères et douze cartes : localisation dans les deux sens et grand ensemble associé.
-- [x] Vingt lacs/retenues (quarante cartes), cinq zones maritimes et cinq relations port/façade (quinze cartes).
-- [x] Situation de cinq territoires ultramarins et bassin océanique (quinze cartes).
-- [x] Cœurs des onze parcs nationaux, dans les deux sens (vingt-deux cartes).
+- [x] 148 region cards and department → region relations, from the COG 2025.
+- [x] 437 city cards: 113 communes, including the 101 prefectures, and department relations.
+- [x] Seven relief areas, including two explicitly flagged diagrams; fourteen location cards.
+- [x] Four landmark peaks and twelve cards: location in both directions and linked major unit.
+- [x] Twenty lakes/reservoirs (forty cards), five sea areas and five port/seaboard relations (fifteen cards).
+- [x] Location of five overseas territories and ocean basin (fifteen cards).
+- [x] Core areas of the eleven national parks, in both directions (twenty-two cards).
 
-Total généré : **1 034 notes produisant chacune une carte**. Ce nombre ne décrit pas
-nécessairement le nombre de notes d’une collection Anki déjà utilisée : les anciennes
-notes issues des changements d’identifiants peuvent y subsister.
+Total generated: **1,034 notes, each producing one card**. This number does not
+necessarily describe the number of notes in an Anki collection already in use: old
+notes left over from identifier changes may remain there.
 
-### Socle disponible
+### Available foundation
 
-- [x] Python/uv, dépendances verrouillées, CLI et commandes Make.
-- [x] Séparation des géométries, catalogues éditoriaux, règles et rendu.
-- [x] Génération des notes en mémoire, sans répétition des questions dans les catalogues.
-- [x] Validation des catalogues, références aux objets, vues et empreintes des données.
-- [x] Projections, cadrages partagés, couches thématiques et encarts.
-- [x] Rendu des points, lignes et polygones, dont formes multiples et trous.
-- [x] SVG/PNG sans texte dessiné sur les images ; explications dans le template Anki.
-- [x] Crédits départementaux sous l’image et références en bas de carte.
-- [x] Médias nommés par empreinte et embarqués dans le paquet Anki.
-- [x] Galerie HTML locale, export genanki et commandes AnkiConnect.
-- [x] CI de contrôle et artefacts paquet/galerie définis dans le dépôt.
-- [x] Tests automatiques : 57 tests réussis lors des dernières vérifications.
-- [x] Paquet de 880 cartes construit et importé via AnkiConnect le 20 octobre 2026 ; synchronisation demandée.
+- [x] Python/uv, locked dependencies, CLI and Make commands.
+- [x] Separation of geometries, editorial catalogues, rules and rendering.
+- [x] Notes generated in memory, without repeating the questions in the catalogues.
+- [x] Validation of catalogues, object references, views and data hashes.
+- [x] Projections, shared framings, thematic layers and insets.
+- [x] Rendering of points, lines and polygons, including multi-part shapes and holes.
+- [x] SVG/PNG with no text drawn on the images; explanations in the Anki template.
+- [x] Department credits below the image and references at the bottom of the card.
+- [x] Media named by hash and embedded in the Anki package.
+- [x] Local HTML gallery, genanki export and AnkiConnect commands.
+- [x] Check CI and package/gallery artefacts defined in the repository.
+- [x] Automated tests: 57 tests passing at the latest checks.
+- [x] Package of 880 cards built and imported via AnkiConnect on 20 October 2026; sync requested.
 
-### Limites à traiter
+### Limits to address
 
-- [ ] Valider méthodiquement les rendus, les mises à jour et les réglages sur Anki Desktop et mobile.
-- [x] Compléter les références factuelles des 18 explications hydrographiques existantes.
-- [ ] Étendre la revue factuelle aux prochaines explications et séries.
-- [ ] Améliorer certains tracés hydrographiques incomplets, notamment Rhin et Saône.
-- [ ] Vérifier les crédits et obligations de redistribution avant publication publique.
-- [ ] Configurer et éprouver la publication des releases.
+- [ ] Methodically validate rendering, updates and settings on Anki Desktop and mobile.
+- [x] Complete the factual references of the 18 existing hydrography explanations.
+- [ ] Extend the factual review to the next explanations and series.
+- [ ] Improve some incomplete river lines, notably the Rhine and the Saône.
+- [ ] Check credits and redistribution obligations before public release.
+- [ ] Configure and test the publication of releases.
 
-Un import ayant répondu sans erreur ne vaut pas contrôle visuel de toutes les cartes,
-ni confirmation d’une synchronisation terminée sur tous les appareils.
+An import that responded without error is not a visual check of every card,
+nor confirmation that a sync has finished on every device.
 
-## 3. Ordre de développement proposé
+## 3. Proposed development order
 
-Alterner des séries administratives et physiques pour enrichir la carte mentale sans
-concentrer tout le parcours sur les codes administratifs.
+Alternate administrative and physical series to enrich the mental map without
+focusing the whole course on administrative codes.
 
-| Lot | Contenu principal | Résultat attendu | Dépendances |
+| Batch | Main content | Expected result | Dependencies |
 | --- | --- | --- | --- |
-| 0 | Qualité du socle existant | Textes sourcés, limitations explicites, import fiable | Aucun nouveau thème |
-| 1 | Régions et chefs-lieux régionaux | Grands ensembles administratifs et premiers repères urbains | Catalogues de relations et points urbains |
-| 2 | Grands massifs et relief | Lecture de la structure physique du pays | Zones approximatives documentées |
-| 3 | Villes et préfectures départementales | Relier les villes aux départements et régions | Lots 1 et socle départemental |
-| 4 | Hydrographie enrichie | Fleuves manquants, affluents et bassins | Sources plus complètes, relations hydrologiques |
-| 5 | Littoral et grands lacs | Contours, façades et repères côtiers | Types de cibles et cadrages validés |
-| 6 | Outre-mer à l’échelle mondiale | Localisation mondiale et connaissance locale | Fond mondial et projections adaptées |
-| 7 | Paysages et territoires | Régions naturelles, historiques, forêts et parcs | Convention sur les zones floues et référentiels datés |
-| 8 | Géographie humaine | Ports, axes et grands espaces d’activité | Relations et faits éditoriaux sourcés |
+| 0 | Quality of the existing foundation | Sourced texts, explicit limitations, reliable import | No new theme |
+| 1 | Regions and regional capitals | Large administrative units and first urban landmarks | Relation catalogues and urban points |
+| 2 | Major massifs and relief | Reading the physical structure of the country | Documented approximate areas |
+| 3 | Cities and department prefectures | Link cities to departments and regions | Batch 1 and department foundation |
+| 4 | Richer hydrography | Missing rivers, tributaries and basins | More complete sources, hydrological relations |
+| 5 | Coastline and major lakes | Outlines, seaboards and coastal landmarks | Validated target types and framings |
+| 6 | Overseas France at world scale | World location and local knowledge | World background and suitable projections |
+| 7 | Landscapes and territories | Natural and historical regions, forests and parks | Convention on fuzzy areas and dated reference datasets |
+| 8 | Human geography | Ports, routes and major areas of activity | Sourced relations and editorial facts |
 
-### Statut des lots après le dernier import
+### Batch status after the latest import
 
-| Lot | Statut réel |
+| Batch | Actual status |
 | --- | --- |
-| 0 | Revue des 18 textes terminée ; contrôle complet dans les clients Anki encore ouvert |
-| 1 | 18 régions et chefs-lieux générés et importés ; documentation institutionnelle à compléter |
-| 2 | Pilote de cinq ensembles importé ; autres ensembles, sommets et cols à faire |
-| 3 | 101 chefs-lieux et relations générés et importés ; grandes villes complémentaires à sélectionner |
-| 4 à 8 | Non implémentés ; les séries existantes ne valent pas réalisation de ces extensions |
-
-L’outre-mer doit aussi être inclus dans chaque lot pertinent. Le lot 6 approfondit
-sa localisation et ses relations ; il ne signifie pas de l’ignorer avant cette étape.
-
-## 4. Priorité 1 — régions, villes et structure administrative
-
-### 4.1 Régions
-
-- [x] Préparer un référentiel daté des régions et de leurs contours.
-- [x] Ajouter le nom officiel, les éventuels noms usuels et le chef-lieu régional.
-- [x] Relier chaque département à sa région dans les données.
-- [x] Générer région → position et position → région.
-- [x] Générer région → chef-lieu lorsque le bénéfice pédagogique est clair.
-- [x] Générer département → région, en évitant d’ajouter le sens inverse sous forme d’une longue liste.
-- [ ] Documenter les particularités institutionnelles sans confondre région, département et collectivité.
-
-Le catalogue doit distinguer le libellé administratif retenu et la formulation de la
-question. Les statuts ne doivent pas être déduits uniquement d’un polygone.
-
-**Critère de fin :** toutes les régions du périmètre retenu sont représentées, les
-relations département/région sont vérifiées, les vues ultramarines sont lisibles et
-les nouveaux objets ne changent pas le fond des séries existantes.
-
-### 4.2 Premiers repères urbains
-
-- [x] Ajouter les chefs-lieux régionaux comme premier ensemble de villes.
-- [x] Définir douze repères urbains complémentaires, sélection éditoriale sans classement de population.
-- [ ] Distinguer commune, agglomération et aire d’attraction dans les éventuels critères de sélection.
-- [x] Documenter le point géographique retenu pour représenter chaque ville.
-- [x] Générer ville → position et position → ville.
-- [x] Relier les villes à leurs départements et régions.
-- [x] Distinguer les deux Saint-Denis dans les questions ; étendre le contrôle aux futurs ajouts.
-
-Ne pas utiliser « les plus grandes villes » sans préciser le critère et le millésime.
-Un chiffre de population ne doit pas devenir une dépendance de l’identité de la note.
-
-### 4.3 Préfectures départementales
-
-- [x] Ajouter les 101 communes chefs-lieux départementaux du COG 2025.
-- [x] Stocker la relation département → préfecture une seule fois.
-- [x] Choisir les sens de rappel : département → préfecture et/ou ville → département.
-- [x] Réutiliser une ville déjà présente dans le catalogue plutôt que la dupliquer.
-- [ ] Vérifier les cas particuliers, les graphies et les distinctions chef-lieu/préfecture.
-- [ ] Ajouter les sous-préfectures seulement en extension avancée, après validation de l’intérêt.
-
-## 5. Priorité 2 — relief
-
-### 5.1 Grands ensembles
-
-Sélection candidate : Alpes, Pyrénées, Massif central, Jura, Vosges, Massif armoricain
-et reliefs corses ; grands bassins, plaines et vallées structurantes.
-
-- [ ] Distinguer les ensembles montagneux, massifs, bassins et plaines dans les types d’objets.
-- [x] Choisir les zones indicatives du pilote : Alpes, Pyrénées, Massif central, Jura et Vosges.
-- [x] Ajouter des schémas pédagogiques explicitement indicatifs pour le Massif armoricain et les reliefs corses.
-- [ ] Étudier leur remplacement par un référentiel physique adapté ; bassins et plaines encore à faire.
-- [x] Documenter les limites approximatives des cinq polygones Natural Earth du pilote.
-- [x] Générer nom → zone et zone → nom pour les cinq ensembles du pilote.
-- [x] Compléter les sept grands ensembles par 29 reliefs régionaux (2026-10-27) :
-  Morvan, reliefs du Massif central et de la vallée de la Loire, massifs alpins et
-  provençaux ; 72 cartes nom ↔ position, en français et en anglais. Zones
-  schématiques sourcées, France entière, explication géographique par relief.
-- [ ] Évaluer un fond de relief discret, sans nuire à la lecture des cibles.
-- [ ] Prévoir des cadrages communs aux séries régionales.
-
-### 5.2 Sommets et cols
-
-- [x] Première sélection de trois sommets repères (mont Blanc, puy de Sancy, crêt de la Neige) ; autres ensembles à compléter.
-- [ ] Stocker nom, position, massif et référence d’altitude avec son millésime si nécessaire.
-- [x] Générer sommet → position, position → sommet et sommet → grand ensemble pour cette sélection.
-- [ ] Réserver les altitudes exactes aux repères où elles ont une réelle utilité.
-- [ ] Ajouter ensuite les cols structurants pour comprendre les passages entre vallées.
-- [ ] Vérifier les questions transfrontalières et les conventions d’altitude.
-
-**Critère de fin :** on peut reconnaître les grands ensembles et rattacher les sommets
-sélectionnés à leur massif, sans donner aux zones approximatives une fausse précision.
-
-## 6. Priorité 3 — hydrographie
-
-La sélection actuelle correspond aux objets présents dans un fichier Natural Earth
-simplifié. Elle ne constitue pas la liste des principaux cours d’eau à apprendre.
-
-### 6.1 Compléter et corriger les tracés
-
-- [ ] Établir une sélection éditoriale indépendante de la disponibilité dans Natural Earth.
-- [ ] Ajouter les fleuves manquants importants, dont des fleuves côtiers.
-- [x] Ajouter Adour, Somme, Vilaine, Charente, Aude, Hérault, Var et Orne via BD TOPAGE 2024.
-- [ ] Choisir une source adaptée, par exemple BD TOPAGE/Sandre après étude de sa couverture et licence.
-- [ ] Vérifier la continuité des tracés, confluences, embouchures et traversées de lacs.
-- [x] Remplacer la Saône et compléter la portion frontalière française du Rhin avec BD TOPAGE.
-- [ ] Compléter le cours international du Rhin avec une source adaptée : il reste partiel.
-- [ ] Conserver les identifiants des objets lors d’un changement de géométrie.
-- [ ] Contrôler le fond commun : tous les repères de la série visibles, une seule cible surlignée.
-
-### 6.2 Affluents et bassins
-
-- [ ] Ajouter les principaux affluents des grands bassins, selon une sélection documentée.
-- [x] Ajouter Allier, Cher, Oise, Lot, Isère et Ain avec leurs identifiants Sandre.
-- [x] Stocker explicitement six relations « rejoint tel cours d’eau ».
-- [ ] Distinguer affluent direct, sous-affluent, bassin et débouché maritime.
-- [x] Générer six premières cartes rivière → cours d’eau rejoint.
-- [ ] Ajouter une vue d’ensemble des grands bassins versants.
-- [ ] Générer bassin → position et, si utile, fleuve → mer ou océan de débouché.
-- [ ] Traiter les estuaires communs et les cas de classement ambigus par une explication sourcée.
+| 0 | Review of the 18 texts finished; full check in the Anki clients still open |
+| 1 | 18 regions and capitals generated and imported; institutional documentation to complete |
+| 2 | Pilot of five units imported; other units, peaks and passes to do |
+| 3 | 101 prefectures and relations generated and imported; additional major cities to select |
+| 4 to 8 | Not implemented; the existing series do not count as delivering these extensions |
+
+Overseas France must also be included in every relevant batch. Batch 6 goes deeper into
+its location and relations; it does not mean ignoring it before that stage.
+
+## 4. Priority 1 — regions, cities and administrative structure
+
+### 4.1 Regions
+
+- [x] Prepare a dated reference dataset of the regions and their outlines.
+- [x] Add the official name, any common names and the regional capital.
+- [x] Link each department to its region in the data.
+- [x] Generate region → position and position → region.
+- [x] Generate region → capital when the learning benefit is clear.
+- [x] Generate department → region, avoiding the reverse direction as a long list.
+- [ ] Document institutional particularities without confusing region, department and collectivité.
+
+The catalogue must distinguish the chosen administrative label from the wording of the
+question. Statuses must not be inferred from a polygon alone.
+
+**Done when:** all regions in the chosen scope are represented, the
+department/region relations are checked, the overseas views are legible and
+the new objects do not change the background of the existing series.
+
+### 4.2 First urban landmarks
+
+- [x] Add the regional capitals as the first set of cities.
+- [x] Define twelve additional urban landmarks, an editorial selection with no population ranking.
+- [ ] Distinguish commune, urban area and catchment area in any selection criteria.
+- [x] Document the geographic point chosen to represent each city.
+- [x] Generate city → position and position → city.
+- [x] Link the cities to their departments and regions.
+- [x] Distinguish the two Saint-Denis in the questions; extend the check to future additions.
+
+Do not use "the largest cities" without stating the criterion and the vintage year.
+A population figure must not become a dependency of the note's identity.
+
+### 4.3 Department prefectures
+
+- [x] Add the 101 communes that are department prefectures in the COG 2025.
+- [x] Store the department → prefecture relation only once.
+- [x] Choose the recall directions: department → prefecture and/or city → department.
+- [x] Reuse a city already in the catalogue rather than duplicating it.
+- [ ] Check special cases, spellings and the chef-lieu/prefecture distinctions.
+- [ ] Add sub-prefectures only as an advanced extension, once their value is confirmed.
+
+## 5. Priority 2 — relief
+
+### 5.1 Major units
+
+Candidate selection: Alps, Pyrenees, Massif Central, Jura, Vosges, Armorican Massif
+and Corsican relief; major basins, plains and structuring valleys.
+
+- [ ] Distinguish mountain ranges, massifs, basins and plains in the object types.
+- [x] Choose the indicative areas of the pilot: Alps, Pyrenees, Massif Central, Jura and Vosges.
+- [x] Add explicitly indicative teaching diagrams for the Armorican Massif and the Corsican relief.
+- [ ] Study replacing them with a suitable physical reference dataset; basins and plains still to do.
+- [x] Document the approximate boundaries of the five Natural Earth polygons of the pilot.
+- [x] Generate name → area and area → name for the five units of the pilot.
+- [x] Complete the seven major units with 29 regional relief features (2026-10-27):
+  Morvan, relief of the Massif Central and the Loire valley, Alpine and
+  Provençal massifs; 72 name ↔ position cards, in French and in English. Sourced
+  schematic areas, all of France, one geographic explanation per relief feature.
+- [ ] Evaluate a subtle relief background that does not hurt the legibility of the targets.
+- [ ] Plan shared framings for the regional series.
+
+### 5.2 Peaks and passes
+
+- [x] First selection of three landmark peaks (mont Blanc, puy de Sancy, crêt de la Neige); other units to complete.
+- [ ] Store name, position, massif and elevation reference with its vintage year if needed.
+- [x] Generate peak → position, position → peak and peak → major unit for this selection.
+- [ ] Keep exact elevations for the landmarks where they are truly useful.
+- [ ] Then add the structuring passes to understand the routes between valleys.
+- [ ] Check cross-border questions and elevation conventions.
+
+**Done when:** you can recognise the major units and link the selected peaks
+to their massif, without giving the approximate areas false precision.
+
+## 6. Priority 3 — hydrography
+
+The current selection matches the objects present in a simplified Natural Earth
+file. It is not the list of the main rivers to learn.
+
+### 6.1 Complete and fix the river lines
+
+- [ ] Set up an editorial selection independent of what is available in Natural Earth.
+- [ ] Add the important missing rivers, including coastal rivers.
+- [x] Add the Adour, Somme, Vilaine, Charente, Aude, Hérault, Var and Orne via BD TOPAGE 2024.
+- [ ] Choose a suitable source, for example BD TOPAGE/Sandre after studying its coverage and licence.
+- [ ] Check the continuity of the lines, confluences, mouths and lake crossings.
+- [x] Replace the Saône and complete the French border section of the Rhine with BD TOPAGE.
+- [ ] Complete the international course of the Rhine with a suitable source: it is still partial.
+- [ ] Keep object identifiers when a geometry changes.
+- [ ] Check the shared background: all landmarks of the series visible, a single highlighted target.
+
+### 6.2 Tributaries and basins
+
+- [ ] Add the main tributaries of the major basins, from a documented selection.
+- [x] Add the Allier, Cher, Oise, Lot, Isère and Ain with their Sandre identifiers.
+- [x] Explicitly store six "joins this river" relations.
+- [ ] Distinguish direct tributary, sub-tributary, basin and sea outlet.
+- [x] Generate the first six river → river-it-joins cards.
+- [ ] Add an overview of the major drainage basins.
+- [ ] Generate basin → position and, if useful, river → sea or ocean it flows into.
+- [ ] Handle shared estuaries and ambiguous classification cases with a sourced explanation.
 
-### 6.3 Grands lacs
+### 6.3 Major lakes
 
-- [x] Première sélection : Léman, Bourget, Annecy, Serre-Ponçon et Sainte-Croix ; à étendre.
-- [ ] Distinguer lac naturel, retenue et étang lorsque cette distinction est pertinente.
-- [ ] Ajouter nom, géométrie, territoire et relation éventuelle à un cours d’eau.
-- [x] Prévoir des vues locales avec encart pour les cinq lacs et retenues.
-- [ ] Éviter de sélectionner uniquement les objets les mieux représentés par le jeu source.
+- [x] First selection: Léman, Bourget, Annecy, Serre-Ponçon and Sainte-Croix; to be extended.
+- [ ] Distinguish natural lake, reservoir and pond when the distinction matters.
+- [ ] Add name, geometry, territory and any relation to a river.
+- [x] Plan local views with insets for the five lakes and reservoirs.
+- [ ] Avoid selecting only the objects best represented in the source dataset.
 
-## 7. Priorité 4 — littoral, mers et îles
+## 7. Priority 4 — coastline, seas and islands
 
-### 7.1 Façades et grands repères
+### 7.1 Seaboards and major landmarks
 
-- [ ] Situer les mers et océans bordant les territoires français.
-- [ ] Identifier les principales façades maritimes et portions de côte.
-- [ ] Couvrir les grands détroits, golfes, caps et estuaires.
-- [ ] Séparer les cibles ponctuelles, linéaires et les zones marines approximatives.
-- [ ] Vérifier qu’une cible marine peut être surlignée sans être masquée par le fond terrestre.
+- [ ] Locate the seas and oceans bordering French territories.
+- [ ] Identify the main seaboards and stretches of coast.
+- [ ] Cover the major straits, gulfs, capes and estuaries.
+- [ ] Separate point targets, line targets and approximate sea areas.
+- [ ] Check that a sea target can be highlighted without being hidden by the land background.
 
-Sélection candidate : Manche, mer du Nord, Atlantique, Méditerranée, Pas-de-Calais,
-golfe de Gascogne, golfe du Lion, cap Gris-Nez, pointe du Raz, cap Corse et grands
-estuaires. La granularité et les limites seront arrêtées à l’ouverture du lot.
+Candidate selection: Manche, mer du Nord, Atlantique, Méditerranée, Pas-de-Calais,
+golfe de Gascogne, golfe du Lion, cap Gris-Nez, pointe du Raz, cap Corse and major
+estuaries. The granularity and boundaries will be set when the batch opens.
 
-### 7.2 Îles et archipels
+### 7.2 Islands and archipelagos
 
-- [ ] Ajouter les grandes îles et les archipels repères, en métropole et outre-mer.
-- [ ] Relier île → façade maritime, territoire ou archipel selon le cas.
-- [ ] Distinguer une île d’un ensemble administratif portant un nom voisin.
-- [ ] Réutiliser les géométries déjà présentes lorsque le sens géographique est identique.
-- [ ] Prévoir les encarts utiles pour les petites îles et archipels dispersés.
+- [ ] Add the major islands and landmark archipelagos, in metropolitan and overseas France.
+- [ ] Link island → seaboard, territory or archipelago as appropriate.
+- [ ] Distinguish an island from an administrative unit with a similar name.
+- [ ] Reuse the geometries already present when the geographic meaning is the same.
+- [ ] Plan the useful insets for small islands and scattered archipelagos.
 
-**Critère de fin :** la forme du littoral permet de reconnaître les principaux repères,
-avec des cibles adaptées à leur nature et sans confusion entre zone et point précis.
-
-## 8. Priorité 5 — outre-mer et contexte européen
+**Done when:** the shape of the coastline lets you recognise the main landmarks,
+with targets suited to their nature and no confusion between an area and a precise point.
+
+## 8. Priority 5 — overseas France and European context
 
-### 8.1 Position mondiale
+### 8.1 World position
 
-Les vues départementales ultramarines actuelles sont locales. Elles ne suffisent pas
-à apprendre où ces territoires se trouvent dans le monde.
-
-- [x] Embarquer le fond mondial Natural Earth 50m v5.1.2, local et documenté.
-- [x] Ajouter les vues Atlantique/Antilles et océan Indien, avec encarts mondiaux.
-- [ ] Couvrir les territoires ultramarins pertinents au-delà du seul catalogue départemental.
-- [ ] Stocker explicitement le type de territoire et une référence datée pour les statuts.
-- [ ] Relier territoire → océan, ensemble régional et principaux voisins.
-- [ ] Ajouter les principales villes et chefs-lieux selon la progression urbaine.
-- [ ] Tester les archipels, les territoires dispersés et les passages de l’antiméridien.
-- [ ] Ne jamais déplacer des géométries sans signaler qu’il s’agit d’un schéma ou d’un encart.
-
-### 8.2 France et voisins
+The current overseas department views are local. They are not enough
+to learn where these territories are in the world.
+
+- [x] Embed the Natural Earth 50m v5.1.2 world background, local and documented.
+- [x] Add the Atlantic/Antilles and Indian Ocean views, with world insets.
+- [ ] Cover the relevant overseas territories beyond the department catalogue alone.
+- [ ] Explicitly store the territory type and a dated reference for statuses.
+- [ ] Link territory → ocean, regional grouping and main neighbours.
+- [ ] Add the main cities and capitals following the urban progression.
+- [ ] Test archipelagos, scattered territories and antimeridian crossings.
+- [ ] Never move geometries without flagging that it is a diagram or an inset.
+
+### 8.2 France and its neighbours
 
-- [ ] Situer la France dans l’Europe et identifier les pays limitrophes de métropole.
-- [ ] Couvrir aussi les voisins terrestres des territoires ultramarins pertinents.
-- [ ] Distinguer frontière, voisinage maritime et proximité géographique.
-- [ ] Relier frontières et grands repères naturels quand la relation est exacte et utile.
-
-## 9. Priorité 6 — paysages, régions naturelles et historiques
-
-Ce volet vient après les repères administratifs et physiques structurants.
-
-- [ ] Choisir une première liste de régions naturelles et historiques couramment rencontrées.
-- [ ] Distinguer ces objets des régions administratives actuelles.
-- [ ] Documenter les limites floues, variables ou historiques.
-- [ ] Ajouter les grandes forêts comme repères de paysages.
-- [x] Ajouter les cœurs des onze parcs nationaux depuis le jeu officiel du 11 février 2026.
-- [ ] Distinguer parc national, parc naturel régional et autres catégories de protection.
-- [ ] Évaluer séparément l’intérêt d’une extension aux parcs naturels régionaux.
-- [ ] Relier les paysages aux grands ensembles physiques, sans réduire un territoire à un cliché.
-
-Exemples de familles candidates : Beauce, Sologne, Camargue, Landes, Morvan, grandes
-forêts et espaces protégés. L’appartenance à une famille et le contour retenu devront
-être justifiés avant génération des cartes.
+- [ ] Locate France in Europe and identify the countries bordering metropolitan France.
+- [ ] Also cover the land neighbours of the relevant overseas territories.
+- [ ] Distinguish border, maritime neighbourhood and geographic proximity.
+- [ ] Link borders and major natural landmarks when the relation is exact and useful.
+
+## 9. Priority 6 — landscapes, natural and historical regions
+
+This part comes after the structuring administrative and physical landmarks.
+
+- [ ] Choose a first list of commonly encountered natural and historical regions.
+- [ ] Distinguish these objects from the current administrative regions.
+- [ ] Document fuzzy, variable or historical boundaries.
+- [ ] Add the major forests as landscape landmarks.
+- [x] Add the core areas of the eleven national parks from the official dataset of 11 February 2026.
+- [ ] Distinguish national park, regional natural park and other protection categories.
+- [ ] Separately evaluate the value of extending to regional natural parks.
+- [ ] Link landscapes to the major physical units, without reducing a territory to a cliché.
+
+Examples of candidate families: Beauce, Sologne, Camargue, Landes, Morvan, major
+forests and protected areas. Membership of a family and the chosen outline will have to
+be justified before the cards are generated.
 
-## 10. Priorité 7 — géographie humaine et organisation du territoire
+## 10. Priority 7 — human geography and territorial organisation
 
-### 10.1 Ports et transports
-
-- [ ] Sélectionner les grands ports et leur façade maritime.
-- [ ] Situer les principaux axes de transport et passages structurants.
-- [ ] Distinguer axes schématiques et tracés géographiques précis.
-- [ ] Privilégier les connexions utiles à comprendre plutôt que mémoriser tous les numéros routiers.
-- [ ] Relier villes, vallées, cols, façades et grands corridors.
-
-### 10.2 Peuplement et activités
-
-- [ ] Définir quelques grands repères de répartition de la population.
-- [ ] Ajouter les principaux espaces agricoles et industriels selon un périmètre explicite.
-- [ ] Sourcer et dater les faits économiques et les éventuels classements.
-- [ ] Distinguer information structurelle et statistique susceptible de devenir vite obsolète.
-- [ ] Éviter les cartes dont la seule réponse est une longue liste ou un chiffre instable.
-
-Les classements annuels, populations exactes, records anecdotiques et inventaires
-très spécialisés restent des extensions facultatives, après le socle.
-
-## 11. Qualité éditoriale et références
-
-### Travail prioritaire sur l’existant
-
-- [x] Relire les 18 explications hydrographiques.
-- [x] Associer chaque affirmation à une référence qui la soutient réellement.
-- [x] Commencer par les textes Loire, Seine et Rhône, initialement accompagnés surtout de références cartographiques.
-- [x] Distinguer les références des géométries de celles des connaissances géographiques.
-- [x] Retirer ou reformuler les affirmations non vérifiées.
-- [ ] Vérifier noms français, articles, accents, alias et homonymes.
-- [ ] Expliquer les tronçons partiels sans suggérer que leur extrémité est une source ou une embouchure.
-
-Les petites phrases sont des résumés éditoriaux rédigés pour ce deck. Elles ne sont
-ni extraites des GeoJSON ni présentées comme des citations. Une référence de tracé
-ne constitue pas à elle seule une source pour tout le texte d’une carte.
-
-### Convention à appliquer aux nouvelles séries
-
-- [x] Prévoir des références factuelles au niveau des objets ou des relations.
-- [x] Dater les faits administratifs et les sélections actuelles : COG/Etalab 2025.
-- [ ] Dater les futurs faits statistiques et leurs critères de sélection.
-- [x] Prévoir un état de revue éditoriale distinct de la validité technique du YAML.
-- [ ] Établir une méthode pour signaler, corriger et suivre les erreurs de contenu.
-- [ ] Garder les questions courtes et réserver le contexte au verso.
-
-## 12. Évolution du modèle de données et de la génération
-
-### Catalogues d’objets et relations
-
-- [x] Étendre les catalogues aux régions, villes et cinq zones de relief.
-- [ ] Étendre les catalogues aux sommets, lacs et repères côtiers.
-- [x] Référencer département/région, ville/département et chefs-lieux par identifiants.
-- [x] Ajouter les premières relations sommet/grand ensemble.
-- [x] Ajouter six relations d’affluent direct ; autres affluents et débouchés à compléter.
-- [x] Valider l’existence des cibles administratives et tester les correspondances avec le COG 2025.
-- [ ] Étendre les contrôles de cohérence aux futures relations physiques.
-- [x] Réutiliser un même objet dans plusieurs séries sans recopier ses propriétés.
-- [x] Conserver la séparation entre source géographique, contenu éditorial et rendu.
-- [x] Conserver les propriétés textuelles des codes et identifiants administratifs.
-
-### Règles de génération
-
-- [x] Ajouter les nouvelles familles de questions par règles communes.
-- [x] Permettre l’activation explicite des sens utiles pour chaque série.
-- [x] Étendre les lots d’apprentissage à d’autres séries quand cela apporte un bénéfice.
-- [ ] Éviter de créer deux cartes équivalentes par deux chemins de génération différents.
-- [ ] Produire un récapitulatif des objets, cartes et directions générées par série.
-- [x] Séparer les sens effectivement activés des possibilités simplement disponibles dans le moteur.
-
-Ne pas ajouter de compatibilité ou d’abstraction complexe avant un besoin concret.
-L’existant fournit un modèle à étendre, pas une obligation de faire entrer tous les
-thèmes dans la même règle.
-
-### Identité et mises à jour
-
-- [ ] Verrouiller les conventions d’identification avant la première publication publique.
-- [ ] Garantir qu’une modification de texte, de cadrage ou de géométrie ne recrée pas la note.
-- [ ] Documenter la suspension ou le retrait de cartes devenues inutiles.
-- [ ] Tester une mise à jour sur une collection avec historique de révision.
-- [x] Documenter séparément l’ordre du paquet, les positions déjà présentes dans Anki et l’ordre des révisions.
-
-Les changements d’identifiants déjà autorisés pendant le développement ne doivent
-pas devenir une pratique de maintenance après diffusion.
-
-## 13. Cartographie et expérience de révision
-
-### Lisibilité
-
-- [ ] Vérifier les rendus sur petit écran et en mode sombre.
-- [ ] Contrôler le contraste des cibles, des frontières et des repères de contexte.
-- [ ] Contrôler les petites zones, îles et départements ainsi que les cibles proches d’une frontière.
-- [x] Prévoir des vues communes par famille et des encarts lorsqu’ils sont nécessaires.
-- [x] Distinguer les couches de contexte du thème étudié et éviter de surcharger les images.
-- [x] Conserver un cadrage recto/verso identique pour une même question.
-- [x] Garder les images sans textes décoratifs ; afficher réponses, explications et crédits en HTML.
-
-### Nouvelles capacités à examiner
-
-- [ ] Fond de relief discret pour les thèmes physiques.
-- [ ] Fonds mondiaux et océaniques pour l’outre-mer.
-- [ ] Représentation conventionnelle des zones approximatives et des axes schématiques.
-- [ ] Repères multiples uniquement lorsque nécessaires à une relation demandée.
-- [ ] Galerie filtrable par thème, vue et direction lorsque la taille du deck le justifie.
-- [x] Cache de rendu persistant fondé sur les entrées effectives pour accélérer les builds répétés.
-
-L’interactivité, les réponses cliquables et la correction automatique sont à évaluer
-plus tard. Le fonctionnement de base doit rester utilisable avec les cartes Anki
-classiques et les clients mobiles.
-
-## 14. Données, licences et reproductibilité
-
-- [x] Pour chaque nouveau jeu, documenter source, URL, version, licence et modifications.
-- [x] Conserver les empreintes amont et celles des fichiers préparés.
-- [x] Séparer acquisition/préparation et build ordinaire ; ne jamais télécharger les sources au build.
-- [ ] Vérifier l’adéquation de l’échelle et de la précision au thème représenté.
-- [ ] Conserver les scripts de préparation reproductibles et contrôler les modifications de géométrie.
-- [x] Documenter les réparations de géométries et les exclusions de périmètre.
-- [ ] Vérifier les obligations d’attribution, de partage de base dérivée et de redistribution des médias.
-- [x] Conserver les crédits nécessaires associés aux cartes, hors des PNG lorsque possible.
-- [x] Garder tous les médias référencés embarqués et nommés par leur contenu.
-
-Sources candidates à étudier selon les lots : référentiels administratifs et codes
-INSEE, contours IGN/Etalab, BD TOPAGE/Sandre, données des organismes géographiques
-ou environnementaux compétents. Leur disponibilité ne vaut pas validation de licence,
-de millésime ni d’adéquation au besoin.
-
-## 15. Tests, intégration Anki et publication
-
-### Tests automatiques à étendre selon les fonctionnalités
-
-- [ ] Couverture des objets attendus par série et absence d’objets orphelins.
-- [ ] Cohérence des noms, codes, relations et directions générées.
-- [ ] Absence de réponse divulguée dans l’image ou le texte du recto.
-- [ ] Fond commun cohérent et cible unique dans les séries d’identification.
-- [ ] Cadrage recto/verso cohérent et comportement des vues locales/encarts.
-- [ ] Stabilité des identités et ordre des lots dans le paquet.
-- [ ] Absence de téléchargement pendant le build.
-- [ ] Présence de tous les médias référencés, y compris après réutilisation entre cartes.
-- [ ] Couverture des géométries complexes, cas ultramarins et cibles minuscules.
-
-Les contrôles existants couvrent déjà une partie de ces propriétés. Les étendre
-lorsqu’un nouveau type de données ou comportement crée un risque réel, sans ajouter
-de tests qui se contentent de recopier l’implémentation.
-
-### Validation sur les applications
-
-- [ ] Import propre sur Anki Desktop.
-- [ ] Mise à jour du même paquet sans doublon ni perte d’historique.
-- [ ] Contrôle visuel sur AnkiMobile et AnkiDroid selon appareils disponibles.
-- [ ] Vérification de l’ordre des nouvelles cartes avec les réglages recommandés.
-- [ ] Vérification du comportement après réimport sur une collection déjà utilisée.
-- [ ] Vérification de la synchronisation des médias et des liens de sources.
-- [ ] Procédure explicite pour les anciennes notes de développement.
+### 10.1 Ports and transport
+
+- [ ] Select the major ports and their seaboard.
+- [ ] Locate the main transport routes and structuring passages.
+- [ ] Distinguish schematic routes from precise geographic lines.
+- [ ] Favour connections that are useful to understand over memorising every road number.
+- [ ] Link cities, valleys, passes, seaboards and major corridors.
+
+### 10.2 Settlement and activities
+
+- [ ] Define a few major landmarks of population distribution.
+- [ ] Add the main agricultural and industrial areas within an explicit scope.
+- [ ] Source and date economic facts and any rankings.
+- [ ] Distinguish structural information from statistics likely to become outdated quickly.
+- [ ] Avoid cards whose only answer is a long list or an unstable figure.
+
+Annual rankings, exact populations, anecdotal records and very specialised
+inventories remain optional extensions, after the foundation.
+
+## 11. Editorial quality and references
+
+### Priority work on the existing content
+
+- [x] Proofread the 18 hydrography explanations.
+- [x] Link each statement to a reference that actually supports it.
+- [x] Start with the Loire, Seine and Rhône texts, which at first came mostly with cartographic references.
+- [x] Distinguish geometry references from geographic knowledge references.
+- [x] Remove or reword unverified statements.
+- [ ] Check French names, articles, accents, aliases and homonyms.
+- [ ] Explain partial sections without suggesting that their end is a source or a mouth.
+
+The short sentences are editorial summaries written for this deck. They are
+neither extracted from the GeoJSON nor presented as quotations. A line reference
+is not on its own a source for the whole text of a card.
+
+### Convention for new series
+
+- [x] Plan factual references at the level of objects or relations.
+- [x] Date administrative facts and current selections: COG/Etalab 2025.
+- [ ] Date future statistical facts and their selection criteria.
+- [x] Plan an editorial review status separate from the technical validity of the YAML.
+- [ ] Set up a method to report, fix and track content errors.
+- [ ] Keep questions short and keep the context for the back.
+
+## 12. Evolution of the data model and generation
+
+### Object catalogues and relations
+
+- [x] Extend the catalogues to regions, cities and five relief areas.
+- [ ] Extend the catalogues to peaks, lakes and coastal landmarks.
+- [x] Reference department/region, city/department and capitals by identifiers.
+- [x] Add the first peak/major unit relations.
+- [x] Add six direct tributary relations; other tributaries and outlets to complete.
+- [x] Validate that administrative targets exist and test the matches with the COG 2025.
+- [ ] Extend consistency checks to future physical relations.
+- [x] Reuse the same object in several series without copying its properties.
+- [x] Keep the separation between geographic source, editorial content and rendering.
+- [x] Keep administrative codes and identifiers as text properties.
+
+### Generation rules
+
+- [x] Add the new question families through shared rules.
+- [x] Allow explicit activation of the useful directions for each series.
+- [x] Extend learning batches to other series when it brings a benefit.
+- [ ] Avoid creating two equivalent cards through two different generation paths.
+- [ ] Produce a summary of the objects, cards and directions generated per series.
+- [x] Separate the directions actually enabled from the options merely available in the engine.
+
+Do not add compatibility layers or complex abstraction before a concrete need.
+The existing code provides a model to extend, not an obligation to fit every
+theme into the same rule.
+
+### Identity and updates
+
+- [ ] Lock the identification conventions before the first public release.
+- [ ] Guarantee that a change of text, framing or geometry does not recreate the note.
+- [ ] Document suspending or removing cards that are no longer useful.
+- [ ] Test an update on a collection with review history.
+- [x] Separately document the package order, the positions already present in Anki and the review order.
+
+The identifier changes already allowed during development must not
+become a maintenance practice after release.
+
+## 13. Cartography and review experience
+
+### Legibility
+
+- [ ] Check rendering on small screens and in dark mode.
+- [ ] Check the contrast of targets, borders and context landmarks.
+- [ ] Check small areas, islands and departments, as well as targets close to a border.
+- [x] Plan shared views per family and insets when they are needed.
+- [x] Distinguish context layers from the studied theme and avoid overloading the images.
+- [x] Keep an identical front/back framing for the same question.
+- [x] Keep images free of decorative text; show answers, explanations and credits in HTML.
+
+### New capabilities to examine
+
+- [ ] Subtle relief background for physical themes.
+- [ ] World and ocean backgrounds for overseas France.
+- [ ] Conventional representation of approximate areas and schematic routes.
+- [ ] Multiple landmarks only when needed for a requested relation.
+- [ ] Gallery filterable by theme, view and direction when the size of the deck justifies it.
+- [x] Persistent render cache based on the effective inputs to speed up repeated builds.
+
+Interactivity, clickable answers and automatic grading are to be evaluated
+later. The basic behaviour must stay usable with classic Anki cards
+and mobile clients.
+
+## 14. Data, licences and reproducibility
+
+- [x] For each new dataset, document source, URL, version, licence and changes.
+- [x] Keep the upstream hashes and those of the prepared files.
+- [x] Separate acquisition/preparation from the ordinary build; never download sources during the build.
+- [ ] Check that the scale and precision suit the theme shown.
+- [ ] Keep the preparation scripts reproducible and check geometry changes.
+- [x] Document geometry repairs and scope exclusions.
+- [ ] Check the obligations for attribution, share-alike of derived databases and media redistribution.
+- [x] Keep the required credits attached to the cards, outside the PNGs when possible.
+- [x] Keep all referenced media embedded and named by their content.
+
+Candidate sources to study depending on the batch: administrative reference datasets and INSEE
+codes, IGN/Etalab outlines, BD TOPAGE/Sandre, data from the relevant geographic
+or environmental bodies. Their availability does not validate the licence,
+the vintage year or the fit with the need.
+
+## 15. Tests, Anki integration and publication
+
+### Automated tests to extend as features are added
+
+- [ ] Coverage of the expected objects per series and no orphan objects.
+- [ ] Consistency of the generated names, codes, relations and directions.
+- [ ] No answer revealed in the image or the text of the front.
+- [ ] Consistent shared background and a single target in the identification series.
+- [ ] Consistent front/back framing and behaviour of local views/insets.
+- [ ] Stability of identities and order of the batches in the package.
+- [ ] No download during the build.
+- [ ] Presence of all referenced media, including after reuse between cards.
+- [ ] Coverage of complex geometries, overseas cases and tiny targets.
+
+The existing checks already cover part of these properties. Extend them
+when a new type of data or behaviour creates a real risk, without adding
+tests that merely copy the implementation.
+
+### Validation on the apps
+
+- [ ] Clean import on Anki Desktop.
+- [ ] Update of the same package without duplicates or loss of history.
+- [ ] Visual check on AnkiMobile and AnkiDroid, depending on the devices available.
+- [ ] Check of the order of new cards with the recommended settings.
+- [ ] Check of the behaviour after re-import on a collection already in use.
+- [ ] Check of the sync of media and source links.
+- [ ] Explicit procedure for the old development notes.
 
 ### Publication
 
-- [ ] Définir les licences du code et du contenu éditorial, distinctes des licences des données.
-- [ ] Définir le nom public, les sous-decks et la première version diffusée.
-- [ ] Configurer les releases de main et les releases versionnées sur tags.
-- [ ] Publier paquet, galerie ou aperçu accessible, notes de version et provenance des données.
-- [ ] Documenter installation, mise à jour et signalement d’erreurs.
-- [ ] Vérifier le workflow de release sur un cas réel avant de l’annoncer comme fonctionnel.
+- [ ] Define the licences of the code and of the editorial content, separate from the data licences.
+- [ ] Define the public name, the subdecks and the first released version.
+- [ ] Configure releases from main and versioned releases on tags.
+- [ ] Publish the package, a gallery or accessible preview, release notes and data provenance.
+- [ ] Document installation, updates and error reporting.
+- [ ] Check the release workflow on a real case before announcing it as working.
 
-## 16. Définition de fin d’un lot
+## 16. Definition of done for a batch
 
-Un lot est terminé lorsque tous les points suivants sont vrais :
+A batch is done when all of the following are true:
 
-1. Le périmètre éditorial et les exclusions sont explicites.
-2. Les données sont locales, documentées et adaptées à l’échelle de rendu.
-3. Les noms, codes et faits sont vérifiés ; les limites sont expliquées.
-4. Les catalogues et règles génèrent les cartes sans duplication manuelle inutile.
-5. Les identités des notes existantes sont conservées.
-6. Les rendus sont inspectés en galerie, avec les cas difficiles du lot.
-7. Les contrôles pertinents et le build réussissent ; les médias sont embarqués.
-8. Les nouveaux comportements sont vérifiés dans Anki lorsque le lot les modifie.
-9. La documentation distingue clairement ce qui fonctionne et ce qui reste prévu.
+1. The editorial scope and the exclusions are explicit.
+2. The data is local, documented and suited to the rendering scale.
+3. Names, codes and facts are checked; limits are explained.
+4. The catalogues and rules generate the cards without needless manual duplication.
+5. The identities of existing notes are kept.
+6. The renders are inspected in the gallery, including the hard cases of the batch.
+7. The relevant checks and the build pass; the media are embedded.
+8. The new behaviours are checked in Anki when the batch changes them.
+9. The documentation clearly separates what works from what is still planned.
 
-## 17. Prochaine séquence concrète
+## 17. Next concrete sequence
 
-### Réalisé dans la dernière séquence
+### Done in the latest sequence
 
-- [x] Revue des 18 explications hydrographiques, avec rapport et références factuelles.
-- [x] Catalogues COG 2025 des régions, chefs-lieux et relations administratives.
-- [x] Génération de 148 cartes régionales et 401 cartes urbaines.
-- [x] Pilote relief de cinq ensembles, dix cartes et limites approximatives explicites.
-- [x] Cache persistant de rendu et références consultables dans la galerie.
-- [x] 40 tests réussis, paquet de 880 cartes construit et importé ; synchronisation demandée.
+- [x] Review of the 18 hydrography explanations, with a report and factual references.
+- [x] COG 2025 catalogues of the regions, capitals and administrative relations.
+- [x] Generation of 148 region cards and 401 city cards.
+- [x] Relief pilot of five units, ten cards and explicit approximate boundaries.
+- [x] Persistent render cache and references viewable in the gallery.
+- [x] 40 tests passing, package of 880 cards built and imported; sync requested.
 
-### Suite du travail
+### Next steps
 
-- [ ] Contrôler visuellement les nouvelles séries dans Anki et vérifier leur ordre effectif.
-- [ ] Terminer la documentation des cas institutionnels et des homonymes urbains.
-- [x] Compléter le pilote relief par deux zones schématiques corses et armoricaines, sans les présenter comme des contours officiels.
-- [x] Ajouter trois sommets repères avec sources géométriques et factuelles distinctes.
-- [x] Définir et intégrer douze villes complémentaires, sans classement de population.
-- [x] Intégrer quatorze cours d’eau supplémentaires, six relations, la correction de la Saône et un complément du Rhin.
+- [ ] Visually check the new series in Anki and verify their actual order.
+- [ ] Finish documenting the institutional cases and the urban homonyms.
+- [x] Complete the relief pilot with two schematic areas for Corsica and Armorica, without presenting them as official outlines.
+- [x] Add three landmark peaks with separate geometric and factual sources.
+- [x] Define and add twelve additional cities, with no population ranking.
+- [x] Add fourteen more rivers, six relations, the Saône fix and a Rhine addition.
 
-La poursuite des ajouts est mise en pause à la demande de l’auteur après ce lot,
-pour un commit puis une revue globale de l’architecture et de la maintenabilité.
-Les validations dans les clients Anki restent ouvertes ; un build local ne les remplace pas.
+Further additions are paused at the author's request after this batch,
+for a commit and then an overall review of the architecture and maintainability.
+Validation in the Anki clients remains open; a local build does not replace it.
 
-## 18. Liens de référence
+## 18. Reference links
 
-- [README](../README.md) : commandes et fonctionnement actuel.
-- [Cartographie](CARTOGRAPHY.md) : pipeline, vues et limites des données.
-- [Départements](DEPARTMENTS.md) : triangle de rappel et ordre des lots.
-- [Identifiants Anki](ANKI_IDS.md) : conventions d’identité et migrations de développement.
-- [Éduscol : approches de la montagne et repères géographiques](https://eduscol.education.gouv.fr/6582/la-montagne-approches-croisees) : contexte pédagogique.
+- [README](../README.md): commands and current behaviour.
+- [Cartography](CARTOGRAPHY.md): pipeline, views and data limits.
+- [Departments](DEPARTMENTS.md): recall triangle and batch order.
+- [Anki identifiers](ANKI_IDS.md): identity conventions and development migrations.
+- [Éduscol: approaches to mountains and geographic landmarks](https://eduscol.education.gouv.fr/6582/la-montagne-approches-croisees): teaching context.
 
-Cette roadmap décrit les choix du projet ; elle ne prétend pas reproduire un
-programme scolaire officiel ni proposer un inventaire exhaustif des lieux français.
+This roadmap describes the project's choices; it does not claim to reproduce an
+official school curriculum or to offer an exhaustive inventory of French places.
 
-## Avancement du 20 octobre 2026 — état après import
+## Progress on 20 October 2026 — state after import
 
-La revue hydrographique est consignée dans `docs/reviews/`. Le lot administratif
-prépare les 18 régions, leurs chefs-lieux, les 101 relations départementales et les
-101 points urbains à partir du COG/Etalab 2025. Les catalogues sont séparés des
-règles, et les images inchangées sont réutilisées par un cache contrôlé par empreinte.
-Le relief a un pilote de cinq zones ; le lot relief complet reste ouvert.
-Le commit `fec1eb1` contient cet ensemble. `make build` et `make push` ont réussi
-pour 880 cartes, puis la synchronisation a été demandée. La validation visuelle
-exhaustive dans les clients Anki et les futures séries restent à faire.
+The hydrography review is recorded in `docs/reviews/`. The administrative batch
+prepares the 18 regions, their capitals, the 101 department relations and the
+101 urban points from the COG/Etalab 2025. The catalogues are separate from the
+rules, and unchanged images are reused through a hash-controlled cache.
+Relief has a pilot of five areas; the full relief batch remains open.
+Commit `fec1eb1` contains this set. `make build` and `make push` succeeded
+for 880 cards, then the sync was requested. The exhaustive visual validation
+in the Anki clients and the future series remain to be done.
 
-### Reprise : sommets et cadrages urbains
+### Resumption: peaks and urban framings
 
-Neuf cartes de sommets portent le total local à 889. Les quatre chefs-lieux de
-Paris et de la petite couronne utilisent la vue francilienne, avec frontières
-départementales de contexte et encart national. Les identifiants existants sont
-conservés. Cette extension reste locale, sans nouvel import Anki.
+Nine peak cards bring the local total to 889. The four capitals of
+Paris and the petite couronne use the Île-de-France view, with context department
+borders and a national inset. Existing identifiers are
+kept. This extension remains local, with no new Anki import.
 
-Validation locale de cette reprise : 43 tests réussis, 889 fiches validées ;
-aperçus du mont Blanc et de Bobigny inspectés. Contrôle sur mobile et import
-de cette extension restent à faire.
+Local validation of this resumption: 43 tests passing, 889 notes validated;
+previews of mont Blanc and Bobigny inspected. A mobile check and the import
+of this extension remain to be done.
 
-## État au 21 octobre 2026 — pause pour revue
+## State on 21 October 2026 — pause for review
 
-Le lot local contient 1 014 cartes : Fleuves 38, Départements 303, Régions 148,
-Villes 437, Relief 26, Lacs 10, Littoral 15, Outre-mer 15 et Paysages 22.
-Les 50 tests passent. Aucun import de ce lot n’est annoncé ; le dernier import
-confirmé reste celui de 880 cartes. Les paragraphes datés précédents sont historiques.
+The local batch contains 1,014 cards: Fleuves 38, Départements 303, Régions 148,
+Villes 437, Relief 26, Lacs 10, Littoral 15, Outre-mer 15 and Paysages 22.
+The 50 tests pass. No import of this batch is announced; the last confirmed
+import is still the one with 880 cards. The earlier dated paragraphs are historical.
 
-La priorité demandée devient la revue de la logique, du DRY, de la préparation des
-données et du coût d’ajout d’un thème. Les lots restent extensibles : basins/plaines,
-cols, autres sommets, îles/caps/estuaires, territoires ultramarins hors des cinq DOM,
-régions naturelles/historiques et transports ne sont pas considérés comme terminés.
-Le Rhin international reste incomplet. Les schémas de relief ne sont pas des limites
-physiques de référence. Les choix éditoriaux des villes ne constituent pas un palmarès.
+The requested priority becomes the review of the logic, of DRY, of the data
+preparation and of the cost of adding a theme. The batches stay extensible: basins/plains,
+passes, other peaks, islands/capes/estuaries, overseas territories beyond the five DOM,
+natural/historical regions and transport are not considered finished.
+The international Rhine remains incomplete. The relief diagrams are not reference
+physical boundaries. The editorial choices of cities are not a ranking.
 
-### Priorités révisées à la demande de l’auteur
+### Priorities revised at the author's request
 
-Les bassins/plaines, cols, autres sommets, caps/îles/estuaires, autres territoires
-ultramarins et transports sont **différés**, sans reprise automatique. Ils restent
-des idées de contenu, pas des tâches de la prochaine séquence.
+Basins/plains, passes, other peaks, capes/islands/estuaries, other overseas
+territories and transport are **deferred**, with no automatic resumption. They remain
+content ideas, not tasks for the next sequence.
 
-La priorité porte sur la consolidation de l’existant : voir la
-[revue d’architecture](reviews/ARCHITECTURE_2026-10-21.md). La compatibilité avec
-Deck Manager est vérifiée localement ; le workflow de releases versionnées est préparé,
-mais une publication depuis un tag reste à éprouver. Voir [DECK_MANAGER.md](DECK_MANAGER.md).
-Le commit de contenu `7353175` est poussé sur `origin/main`. La revue et les ajouts
-Deck Manager sont séparés du lot de contenu.
+The priority is consolidating the existing work: see the
+[architecture review](reviews/ARCHITECTURE_2026-10-21.md). Compatibility with
+Deck Manager is checked locally; the versioned release workflow is prepared,
+but a publication from a tag remains to be tested. See [DECK_MANAGER.md](DECK_MANAGER.md).
+Content commit `7353175` is pushed to `origin/main`. The review and the
+Deck Manager additions are separate from the content batch.
 
-Revue globale terminée : huit constats priorisés et un ordre de consolidation dans
-le rapport. Les refactorings du moteur ne sont pas encore appliqués. Les contrôles
-locaux comptent désormais 57 tests, en plus du contrôle direct avec Deck Manager. Le
-dépôt est public ; une release stable reste nécessaire pour installer via l’add-on.
+Overall review finished: eight prioritised findings and a consolidation order in
+the report. The engine refactorings are not applied yet. The local
+checks now count 57 tests, in addition to the direct check with Deck Manager. The
+repository is public; a stable release is still needed to install via the add-on.
 
-### Publication automatique demandée ensuite
+### Automatic publication requested next
 
-Le workflow suit maintenant le fonctionnement WSET 3 : release stable à chaque push
-validé de `main`, numéro de patch incrémenté automatiquement, paquet de nom constant.
-Les pull requests ne publient pas. Le premier passage distant doit être vérifié
-avant d’annoncer une version téléchargeable ; suivi dans `docs/DECK_MANAGER.md`.
+The workflow now follows the WSET 3 approach: a stable release on every validated
+push to `main`, patch number incremented automatically, package with a constant name.
+Pull requests do not publish. The first remote run must be checked
+before announcing a downloadable version; tracked in `docs/DECK_MANAGER.md`.
 
-### Build bilingue — périmètre volontairement minimal
+### Bilingual build — deliberately minimal scope
 
-- [x] Publication automatique `v0.1.0` vérifiée depuis `main`.
-- [x] README principal en anglais ; notes de travail historiques conservées en français.
-- [x] `make build` produit deux paquets : `french-geography-en.apkg` et `french-geography-fr.apkg`.
-- [x] Pilote anglais limité à la Loire, une carte ; édition française à 1 014 cartes.
-- [x] Identités françaises conservées et identités anglaises séparées.
-- [x] Publication adaptée pour attacher les deux fichiers à une même release.
-- [x] Traduction complète des 1 014 cartes ; structure multilingue décrite dans `LOCALIZATION.md`.
+- [x] Automatic publication of `v0.1.0` verified from `main`.
+- [x] Main README in English; historical working notes kept in French.
+- [x] `make build` produces two packages: `french-geography-en.apkg` and `french-geography-fr.apkg`.
+- [x] English pilot limited to the Loire, one card; French edition at 1,014 cards.
+- [x] French identities kept and English identities separate.
+- [x] Publication adapted to attach both files to the same release.
+- [x] Full translation of the 1,014 cards; multilingual structure described in `LOCALIZATION.md`.
 
-Les noms de fichiers sont désormais figés. La première release mono-fichier précède
-cette transition autorisée par l’auteur ; les futurs assets gardent les suffixes de langue.
+The file names are now fixed. The first single-file release came before
+this transition, which the author approved; future assets keep the language suffixes.
 
-### Optimisation des builds et des tests
+### Build and test optimisation
 
-- [x] Test bilingue limité à un échantillon fleuve/département/ville ; build complet maintenu en CI.
-- [x] Tests déterministes du rendu sur quatre fleuves représentatifs, avec tests distincts des
-  points, polygones troués et encarts.
-- [x] Fonds projetés partagés par couche/vue pendant une génération.
-- [x] Police embarquée uniquement pour les scènes contenant réellement du texte.
-- [x] Vérifications d’empreinte et copies dédupliquées par média ; réparation des fichiers corrompus testée.
-- [x] Cache `build/media` ajouté au workflow CI (gain distant à mesurer après exécution).
+- [x] Bilingual test limited to a river/department/city sample; full build kept in CI.
+- [x] Deterministic rendering tests on four representative rivers, with separate tests for
+  points, polygons with holes and insets.
+- [x] Projected backgrounds shared per layer/view during a generation run.
+- [x] Embedded font only for scenes that actually contain text.
+- [x] Hash checks and deduplicated copies per media file; repair of corrupted files tested.
+- [x] `build/media` cache added to the CI workflow (remote gain to measure after a run).
 
 ### Complete translation and shared localization architecture
 
@@ -634,22 +634,22 @@ Current total: **1,044 cards per language**. Earlier audit totals describe their
 
 - [x] Show all mountain areas and peaks on the shared France map, including Corsica, without zooms or insets.
 
-- [x] Étendre le cadrage France sans zoom aux huit parcs nationaux métropolitains.
+- [x] Extend the France framing without zoom to the eight metropolitan national parks.
 
-- [x] Planisphère commun pour toutes les cartes ultramarines : régions, départements, villes et parcs compris ; suppression des vues locales.
+- [x] Shared world map for all overseas cards, including regions, departments, cities and parks; local views removed.
 
-- [x] Retirer les dix cartes de localisation des cinq villes ultramarines et conserver les relations ville/département. Total courant : **1 034 cartes par langue**.
+- [x] Remove the ten location cards of the five overseas cities and keep the city/department relations. Current total: **1,034 cards per language**.
 
-### Cartes SVG mutualisées
+### Shared SVG maps
 
-- [x] Remplacer les PNG par un SVG mutualisé ; environ 5 Mo par édition au lieu de 50 Mo.
-- [x] Vérifier les dix couches et préserver textes, cadrages et identités Anki.
-- [x] Vérifier import, historique, suspension et réimport avec le backend Anki.
-- [x] Importer le nouveau deck avec `make push` et demander sa synchronisation.
-- [x] Retirer le moteur PNG, les prototypes et les outils/rapports temporaires de migration.
-- [ ] Confirmer le rendu et la synchronisation sur Android et AnkiWeb ; iOS non vérifié.
+- [x] Replace the PNGs with a shared SVG; about 5 MB per edition instead of 50 MB.
+- [x] Check the ten layers and preserve texts, framings and Anki identities.
+- [x] Check import, history, suspension and re-import with the Anki backend.
+- [x] Import the new deck with `make push` and request its sync.
+- [x] Remove the PNG engine, the prototypes and the temporary migration tools/reports.
+- [ ] Confirm rendering and sync on Android and AnkiWeb; iOS not checked.
 
-Fonctionnement et limites : [cartographie](CARTOGRAPHY.md).
+How it works and its limits: [cartography](CARTOGRAPHY.md).
 
 ### Cartographic appearance
 

@@ -1,61 +1,61 @@
-# Identité Anki
+# Anki identity
 
-- Namespace GUID : `ultimate-french-geography-v1`.
-- Deck `Géographie française::Fleuves` : `1976423100`.
-- Modèle `Géographie française — carte physique` : `1976423101`.
-- Identifiant de note : `fr-geo-{rule.id}-{feature.id}`.
-- GUID : `genanki.guid_for(namespace, identifiant_de_note)`.
-- Une note produit une carte, template `Identifier`, ordinal 0.
+- GUID namespace: `ultimate-french-geography-v1`.
+- Deck `Géographie française::Fleuves`: `1976423100`.
+- Model `Géographie française — carte physique`: `1976423101`.
+- Note identifier: `fr-geo-{rule.id}-{feature.id}`.
+- GUID: `genanki.guid_for(namespace, identifiant_de_note)`.
+- One note produces one card, template `Identifier`, ordinal 0.
 
-Par exemple, la règle `hydrographie-identification` et l’objet `loire` donnent
-`fr-geo-hydrographie-identification-loire`. Le texte de la question, le nom français,
-le chemin du catalogue et les coordonnées ne participent pas à cette identité.
-Il n’y a plus de registre manuel d’identifiants de cartes.
+For example, the rule `hydrographie-identification` and the object `loire` give
+`fr-geo-hydrographie-identification-loire`. The question text, the French name,
+the catalogue path and the coordinates play no part in this identity.
+There is no longer a manual registry of card identifiers.
 
-Les anciens IDs `fr-geo-fleuve-…` et `fr-geo-cours-eau-…` ont été remplacés avec
-l’accord explicite de l’auteur pendant le développement. Cette bascule ne migre
-pas les notes déjà importées dans Anki. Aucune importation n’est lancée par le build.
+The old IDs `fr-geo-fleuve-…` and `fr-geo-cours-eau-…` were replaced with
+the author's explicit agreement during development. This switch does not migrate
+notes already imported into Anki. The build does not start any import.
 
-À partir de cette convention, conserver les IDs de règle et d’objet pour garder
-les révisions lors des mises à jour. Ne jamais réaffecter un ID diffusé à un autre
-objet. Les IDs du deck et du modèle restent propres à ce projet.
+From this convention on, keep the rule and object IDs so that reviews are kept
+across updates. Never reassign a released ID to another
+object. The deck and model IDs stay specific to this project.
 
-## Départements
+## Departments
 
-- Sous-deck `Géographie française::Départements` : `1976423102`.
-- Modèle partagé : `1976423101`, mêmes champs et même ordinal de template.
-- Identifiant : `fr-geo-{rule.id}-{code en minuscules}-{direction}`.
-- Exemple : `fr-geo-departements-2a-map-name`.
-- Le GUID utilise le même namespace que les notes hydrographiques.
+- Sub-deck `Géographie française::Départements`: `1976423102`.
+- Shared model: `1976423101`, same fields and same template ordinal.
+- Identifier: `fr-geo-{rule.id}-{lowercase code}-{direction}`.
+- Example: `fr-geo-departements-2a-map-name`.
+- The GUID uses the same namespace as the hydrography notes.
 
-Chaque direction a une identité distincte. Les codes du catalogue restent des
-chaînes (`01`, `2A`, `971`) ; seul le composant de l’ID est mis en minuscules.
+Each direction has a distinct identity. Catalogue codes stay
+strings (`01`, `2A`, `971`); only the ID component is lowercased.
 
-## Régions, villes et relief
+## Regions, cities and landforms
 
-- Régions : deck `1976423103`, noms et positions `fr-geo-regions-reg-{code}-{direction}`.
-- Villes : deck `1976423104`, positions `fr-geo-villes-chefs-lieux-city-{code}-{direction}`.
-- Relief : deck `1976423105`, positions `fr-geo-relief-massifs-mountain-{id}-{direction}`.
-- Relations : `fr-geo-{id de règle}-{id de l’objet source en minuscules}`.
+- Regions: deck `1976423103`, names and positions `fr-geo-regions-reg-{code}-{direction}`.
+- Cities: deck `1976423104`, positions `fr-geo-villes-chefs-lieux-city-{code}-{direction}`.
+- Landforms: deck `1976423105`, positions `fr-geo-relief-massifs-mountain-{id}-{direction}`.
+- Relations: `fr-geo-{rule id}-{lowercase source object id}`.
 
-Le modèle et le namespace existants sont partagés. Les anciens IDs des cours d’eau
-et départements ne changent pas. Une correction de texte ou de géométrie conserve
-l’identité de la note ; les relations sans valeur de rappel sont exclues avant export.
+The existing model and namespace are shared. The old river
+and department IDs do not change. A text or geometry correction keeps
+the note's identity; relations with no recall value are excluded before export.
 
-## Lacs, littoral, outre-mer et paysages
+## Lakes, coasts, overseas and national parks
 
-- Lacs : sous-deck `1976423106`, règle `hydrographie-lacs`.
-- Littoral : sous-deck `1976423107`, règles `littoral-mers` et `villes-portuaires-facade`.
-- Outre-mer : sous-deck `1976423108`, règles `outre-mer-situation` et `outre-mer-ocean`.
-- Paysages : sous-deck `1976423109`, règle `parcs-nationaux-coeurs`.
-- Rues de Marseille : sous-deck `1976423110` (édition anglaise `1976423210`), règle
-  `marseille-rues`, identifiant `fr-geo-marseille-rues-street-{id}-name-map`.
+- Lakes: sub-deck `1976423106`, rule `hydrographie-lacs`.
+- Coasts: sub-deck `1976423107`, rules `littoral-mers` and `villes-portuaires-facade`.
+- Overseas: sub-deck `1976423108`, rules `outre-mer-situation` and `outre-mer-ocean`.
+- National parks: sub-deck `1976423109`, rule `parcs-nationaux-coeurs`.
+- Marseille streets: sub-deck `1976423110` (English edition `1976423210`), rule
+  `marseille-rues`, identifier `fr-geo-marseille-rues-street-{id}-name-map`.
 
-Le modèle `1976423101` et le namespace existants restent communs. Les notes des
-villes complémentaires conservent la règle historique `villes-chefs-lieux` afin de ne
-pas renommer les notes existantes ; ce nom technique ne définit plus le périmètre.
-Les nouvelles relations utilisent des identités distinctes, sans dupliquer les
-localisations de villes déjà présentes.
+The existing model `1976423101` and namespace remain shared. The notes for the
+additional cities keep the historical rule `villes-chefs-lieux` so as not to
+rename existing notes; this technical name no longer defines the scope.
+The new relations use distinct identities, without duplicating the
+city locations already present.
 
 ## Multilingual editions and fixed package names
 

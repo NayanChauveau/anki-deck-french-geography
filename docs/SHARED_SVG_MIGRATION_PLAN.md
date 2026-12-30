@@ -1,23 +1,23 @@
-# Migration des images — état final
+# Image migration — final state
 
-Le SVG mutualisé est le seul rendu de production depuis le 22 octobre 2026.
-Chaque édition comporte 1 034 cartes et pèse environ 5 Mo, contre 50 Mo auparavant.
+The shared SVG has been the only production rendering since 22 October 2026.
+Each edition has 1,034 cards and weighs about 5 MB, compared with 50 MB before.
 
-- [x] Inventaire et référence PNG.
-- [x] Prototype et choix du SVG partagé.
-- [x] Optimisation des géométries sans modifier les sources.
-- [x] Intégration commune au build, à la galerie et à `make push`.
-- [x] Revue des dix couches : départements, régions, villes, sommets, fleuves,
-  lacs, massifs, parcs, outre-mer et mers.
-- [x] Contrôles Chromium/WebKit et imports dans des collections jetables.
-- [x] Bascule et `make push` demandés par l’auteur ; import confirmé dans Anki.
-- [x] Suppression de l’ancien moteur et des outils/rapports temporaires.
-- [ ] Retour d’usage Android/AnkiWeb ; iOS non vérifié.
+- [x] Inventory and PNG reference.
+- [x] Prototype and choice of the shared SVG.
+- [x] Geometry optimisation without changing the sources.
+- [x] Shared integration into the build, the gallery and `make push`.
+- [x] Review of the ten layers: departments, regions, cities, peaks, rivers,
+  lakes, massifs, parks, overseas and seas.
+- [x] Chromium/WebKit checks and imports into throwaway collections.
+- [x] Switch and `make push` requested by the author; import confirmed in Anki.
+- [x] Removal of the old engine and of the temporary tools/reports.
+- [ ] Usage feedback on Android/AnkiWeb; iOS not checked.
 
-Les essais backend ont conservé les identités, cinq révisions et une suspension,
-avec mise à jour des notes activée et import de planification désactivé. Ils ne
-remplacent pas les essais visuels sur téléphone. L’auteur a demandé la bascule
-avant la fin de ces essais. Aucun commit ou push Git n’a été effectué.
+The backend trials kept the identities, five reviews and one suspension,
+with note updating enabled and scheduling import disabled. They do not
+replace visual trials on a phone. The author asked for the switch
+before these trials were finished. No Git commit or push was made.
 
-Le fonctionnement courant est décrit dans [CARTOGRAPHY.md](CARTOGRAPHY.md).
-Les captures et mesures locales restent dans le dossier ignoré `build/review/`.
+Current operation is described in [CARTOGRAPHY.md](CARTOGRAPHY.md).
+Local captures and measurements stay in the ignored folder `build/review/`.

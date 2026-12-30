@@ -1,281 +1,281 @@
-# Revue d’architecture — 21 octobre 2026
+# Architecture review — 21 October 2026
 
-Périmètre : dépôt complet au commit `7353175`, puis examen de la compatibilité
-Deck Manager. Cette revue porte sur la logique, la maintenabilité et le coût d’ajout
-de contenu. Les constats ci-dessous sont distincts des extensions géographiques,
-que l’auteur a demandé de mettre de côté.
+Scope: the whole repository at commit `7353175`, then a check of Deck Manager
+compatibility. This review covers logic, maintainability and the cost of adding
+content. The findings below are separate from the geographic extensions,
+which the author asked to set aside.
 
-## État et conclusion
+## Status and conclusion
 
-1 014 notes, neuf sous-decks, 50 tests réussis. Paquet construit et contrôlé :
-326 PNG embarqués, empreintes correctes, toutes les références de médias résolues.
-Les 889 identifiants du commit précédent sont présents dans le nouveau projet.
+1,014 notes, nine subdecks, 50 tests pass. Package built and checked:
+326 embedded PNGs, correct checksums, all media references resolved.
+The 889 identifiers of the previous commit are present in the new project.
 
-Le socle est exploitable et plusieurs décisions doivent être conservées : données
-locales, géométries séparées des questions, règles communes au lieu de notes écrites
-une à une, identifiants indépendants du texte, scènes partagées SVG/PNG et médias
-adressés par contenu. Ces choix permettent déjà de faire évoluer un grand nombre
-de notes avec peu de règles.
+The foundation is usable and several decisions must be kept: local
+data, geometries separate from questions, shared rules instead of notes written
+one by one, identifiers independent of the text, shared SVG/PNG scenes and
+content-addressed media. These choices already make it possible to change a large number
+of notes with few rules.
 
-En revanche, l’ajout rapide de thèmes a créé des doubles sources de vérité et des
-branches métier dans les composants communs. Il faut consolider ces frontières
-avant de reprendre les extensions. Il n’est pas nécessaire de réécrire le projet,
-d’ajouter une base de données ou de construire un système de plugins.
+On the other hand, the quick addition of themes has created double sources of truth and
+domain-specific branches in the shared components. These boundaries must be consolidated
+before the extensions resume. There is no need to rewrite the project,
+add a database or build a plugin system.
 
-Priorités : **catalogues canoniques, préparation non destructive, propagation correcte
-des règles, puis configuration explicite du rendu et de l’export**.
+Priorities: **canonical catalogues, non-destructive preparation, correct propagation
+of rules, then explicit configuration of rendering and export**.
 
-## Constats prioritaires
+## Priority findings
 
-### R1 — P1 : un objet peut avoir plusieurs noms et faits concurrents
+### R1 — P1: an object can have several competing names and facts
 
-Références : [préparation hydrographique](../../scripts/prepare_hydrography.py#L42),
-[génération des relations](../../src/french_geography/generate.py#L157),
-[catalogue des destinations](../../catalog/river-destinations.yml),
-[catalogue des relations](../../catalog/river-relations.yml).
+References: [hydrography preparation](../../scripts/prepare_hydrography.py#L42),
+[relation generation](../../src/french_geography/generate.py#L157),
+[destination catalogue](../../catalog/river-destinations.yml),
+[relation catalogue](../../catalog/river-relations.yml).
 
-Le Rhône est nommé dans `rivers.yml` et dans `river-destinations.yml`. Les noms,
-explications et références des affluents existent dans `hydrography-extension.yml`,
-`rivers.yml` et `river-relations.yml`. Les villes portuaires recopient aussi les noms
-de `cities.yml` dans `port-coasts.yml`. Ces copies sont validées individuellement,
-sans garantir qu’elles décrivent toujours le même objet.
+The Rhône is named in `rivers.yml` and in `river-destinations.yml`. The names,
+explanations and references of the tributaries exist in `hydrography-extension.yml`,
+`rivers.yml` and `river-relations.yml`. The port cities also copy the names
+from `cities.yml` into `port-coasts.yml`. These copies are validated one by one,
+with no guarantee that they always describe the same object.
 
-**Reproduction réalisée sur une copie temporaire :** renommer le Rhône dans
-`catalog/rivers.yml` produit « Le Rhône modifié » sur sa carte, alors que la relation
-Isère → Rhône répond encore « Rhône ». Le chargement réussit.
+**Reproduced on a temporary copy:** renaming the Rhône in
+`catalog/rivers.yml` produces « Le Rhône modifié » (the modified Rhône) on its card, while the relation
+Isère → Rhône still answers « Rhône ». Loading succeeds.
 
-**Correction recommandée :** conserver une fiche canonique par objet. Les relations
-référencent ses identifiants ; leurs éventuels faits et références propres sont portés
-par la relation. Les règles sélectionnent les objets et résolvent leurs noms dans le
-même registre en mémoire. Garder des catalogues thématiques, pas un immense fichier
-universel. Les fichiers dérivés doivent être clairement marqués et vérifiés si on
-choisit de les conserver.
+**Recommended fix:** keep one canonical record per object. Relations
+reference its identifiers; any facts and references of their own are carried
+by the relation. Rules select the objects and resolve their names in the
+same in-memory registry. Keep thematic catalogues, not one huge
+universal file. Derived files must be clearly marked and checked if we
+choose to keep them.
 
-**Critère d’acceptation :** une modification du nom canonique se répercute sur toutes
-les questions/réponses concernées, sans autre édition ni changement d’identité.
+**Acceptance criterion:** a change to the canonical name carries over to all
+the affected questions/answers, with no other edit and no change of identity.
 
-### R2 — P1 : les préparateurs peuvent écraser l’éditorial et certifier une revue
+### R2 — P1: the preparers can overwrite editorial content and certify a review
 
-Références : [sommets](../../scripts/prepare_peaks.py#L14),
-[écriture de leur catalogue](../../scripts/prepare_peaks.py#L73),
-[lacs et explications](../../scripts/prepare_water_places.py#L59),
-[état de revue hydrographique](../../scripts/prepare_hydrography.py#L55).
+References: [peaks](../../scripts/prepare_peaks.py#L14),
+[writing their catalogue](../../scripts/prepare_peaks.py#L73),
+[lakes and explanations](../../scripts/prepare_water_places.py#L59),
+[hydrography review status](../../scripts/prepare_hydrography.py#L55).
 
-Les scripts contiennent noms français, explications, cadrages et références, puis
-réécrivent les catalogues. Une correction éditoriale du YAML peut disparaître à la
-préparation suivante. L’ajout d’un sommet ou d’un lac demande encore de modifier le
-script Python. Plus problématique, `prepare_hydrography.py` affecte systématiquement
-`verified` et la date `2026-10-20`, même après changement du texte ou des références.
-Une exécution technique n’est pas une revue factuelle.
+The scripts contain French names, explanations, framings and references, then
+rewrite the catalogues. An editorial fix in the YAML can vanish at the next
+preparation. Adding a peak or a lake still requires editing the
+Python script. More troubling, `prepare_hydrography.py` always sets
+`verified` and the date `2026-10-20`, even after the text or the references change.
+A technical run is not a factual review.
 
-**Correction recommandée :** séparer les sélections techniques (codes amont et
-transformations), les données normalisées et les fiches éditoriales maintenues.
-Les préparateurs produisent des géométries et des attributs sourcés, sans réécrire
-les textes validés. L’état de revue doit porter sur une empreinte du texte et des
-références : une modification remet la fiche à relire, sans la certifier automatiquement.
+**Recommended fix:** separate the technical selections (upstream codes and
+transformations), the normalised data and the maintained editorial records.
+Preparers produce geometries and sourced attributes, without rewriting
+validated texts. The review status must be tied to a checksum of the text and the
+references: a change sends the record back for review, without certifying it automatically.
 
-**Critère d’acceptation :** rejouer une préparation conserve une correction éditoriale ;
-modifier un fait ne peut pas conserver silencieusement une ancienne validation.
+**Acceptance criterion:** rerunning a preparation keeps an editorial fix;
+changing a fact cannot silently keep an old validation.
 
-### R3 — P1 : la règle d’identification ignore sa couche lors de la création de note
+### R3 — P1: the identification rule ignores its layer when the note is created
 
-Références : [règle acceptée](../../src/french_geography/schema.py#L87),
-[construction de Card](../../src/french_geography/generate.py#L60),
-[valeurs par défaut](../../src/french_geography/schema.py#L18).
+References: [accepted rule](../../src/french_geography/schema.py#L87),
+[Card construction](../../src/french_geography/generate.py#L60),
+[default values](../../src/french_geography/schema.py#L18).
 
-Le générateur lit les géométries de `rule.layer`, mais ne transmet pas cette couche à
-`Card`. La note reçoit donc la valeur par défaut `rivers`. Le thème reste également
-`Fleuves`. La série actuelle fonctionne parce qu’elle emploie justement cette couche.
+The generator reads the geometries of `rule.layer`, but does not pass this layer to
+`Card`. The note therefore gets the default value `rivers`. The theme also stays
+`Fleuves`. The current series works because it happens to use that very layer.
 
-**Reproduction réalisée :** une règle d’identification configurée sur une couche
-`streams` génère une note dont `layer == 'rivers'`. Une nouvelle famille peut donc
-sembler valide tout en affichant le mauvais contexte ou en échouant au rendu.
+**Reproduced:** an identification rule configured on a
+`streams` layer generates a note whose `layer == 'rivers'`. A new family can therefore
+look valid while showing the wrong context or failing at render time.
 
-**Correction recommandée :** propager explicitement les propriétés de la règle et
-clarifier si cette règle est générique ou exclusivement hydrographique. Ajouter un
-cas de non-régression avec un nom de couche différent. Préserver les IDs existants.
+**Recommended fix:** propagate the rule's properties explicitly and
+make clear whether this rule is generic or only for hydrography. Add a
+non-regression case with a different layer name. Keep the existing IDs.
 
-## Frontières à clarifier
+## Boundaries to clarify
 
-### R4 — P2 : les nouveaux thèmes nécessitent encore des modifications transversales
+### R4 — P2: new themes still require cross-cutting changes
 
-Références : [relations optionnelles](../../src/french_geography/schema.py#L139),
-[enum des relations](../../src/french_geography/schema.py#L180),
-[texte Insee dans le générateur](../../src/french_geography/generate.py#L178),
-[crédits](../../src/french_geography/build.py#L24),
+References: [optional relations](../../src/french_geography/schema.py#L139),
+[relation enum](../../src/french_geography/schema.py#L180),
+[Insee text in the generator](../../src/french_geography/generate.py#L178),
+[credits](../../src/french_geography/build.py#L24),
 [decks](../../src/french_geography/build.py#L196),
-[rendu selon le nom de couche](../../src/french_geography/cartography/__init__.py#L106).
+[rendering by layer name](../../src/french_geography/cartography/__init__.py#L106).
 
-`PlaceEntry` accumule les champs facultatifs `capital`, `department`, `massif`,
-`downstream`, `ocean`, `coast`. Ajouter un type de relation oblige à toucher le schéma
-et le générateur. Ajouter un thème demande un deck en Python, souvent des crédits
-et parfois des branches dans le rendu. Le générateur décide aussi qu’une relation
-administrative vient d’Insee 2025. Les sources peuvent évoluer sans que ce texte et
-les crédits codés en dur suivent.
+`PlaceEntry` piles up the optional fields `capital`, `department`, `massif`,
+`downstream`, `ocean`, `coast`. Adding a relation type means touching the schema
+and the generator. Adding a theme requires a deck in Python, often credits
+and sometimes branches in the rendering. The generator also decides that an
+administrative relation comes from Insee 2025. The sources can change without this text and
+the hard-coded credits following.
 
-**Reproduction réalisée :** remplacer le thème de la règle des parcs par
-« Nouveau thème » passe `load()`, puis l’export échoue avec `KeyError('Nouveau thème')`.
+**Reproduced:** replacing the theme of the parks rule with
+« Nouveau thème » (new theme) passes `load()`, then the export fails with `KeyError('Nouveau thème')`.
 
-**Cible simple :** un registre de decks avec IDs stables ; des métadonnées de couches
-qui déclarent style, contexte et attribution ; des relations dont les gabarits et
-références sont déclarés. Des modèles thématiques peuvent rester distincts : DRY ne
-signifie pas imposer tous les champs possibles à tous les objets.
+**Simple target:** a deck registry with stable IDs; layer metadata
+that declares style, context and attribution; relations whose templates and
+references are declared. Thematic models can stay separate: DRY does not
+mean forcing every possible field on every object.
 
-Le cas francilien doit être une déclaration de contexte (« frontières départementales
-dans cette vue »), utilisée aussi pour les dépendances du cache, plutôt qu’une
-condition métier recopiée entre rendu et export.
+The Île-de-France case should be a context declaration (« frontières départementales
+dans cette vue », departmental borders in this view), also used for the cache dependencies, rather than a
+domain condition copied between rendering and export.
 
-### R5 — P2 : la préparation est une suite de scripts dont l’ordre reste implicite
+### R5 — P2: preparation is a series of scripts whose order stays implicit
 
-Références : [socle initial](../../scripts/prepare_geography.py#L19),
-[réécriture des sorties](../../scripts/prepare_geography.py#L54),
-[fond mondial](../../scripts/prepare_world_context.py#L29),
-[écriture des entrées composites](../../scripts/prepare_water_places.py#L25).
+References: [initial foundation](../../scripts/prepare_geography.py#L19),
+[rewriting the outputs](../../scripts/prepare_geography.py#L54),
+[world background](../../scripts/prepare_world_context.py#L29),
+[writing the composite inputs](../../scripts/prepare_water_places.py#L25).
 
-`prepare_geography.py` et les scripts d’extension écrivent les mêmes fichiers.
-Relancer seulement le premier peut rétablir 18 cours d’eau et un fond limité à
-l’Europe. Les catalogues, géométries et registres sont écrits successivement, ce qui
-peut laisser un état partiel en cas d’erreur. Les scripts reconstruisent les mêmes
-opérations de lecture/écriture, réparation, empreinte et mise à jour de registre.
-Certains libellés de version sont fixes sans vérifier que l’entrée correspond au
-millésime attendu.
+`prepare_geography.py` and the extension scripts write the same files.
+Rerunning only the first one can bring back 18 rivers and a background limited to
+Europe. Catalogues, geometries and registries are written one after another, which
+can leave a partial state if an error occurs. The scripts rebuild the same
+read/write, repair, checksum and registry update operations.
+Some version labels are fixed, with no check that the input matches the
+expected vintage.
 
-**Correction recommandée :** petites fonctions communes de préparation, étapes
-avec entrées/sorties explicites et une commande qui expose leur ordre. Calculer puis
-valider toutes les sorties avant remplacement. Vérifier les empreintes amont attendues.
-Les données préparées restent disponibles pour les builds ordinaires hors ligne.
-Un orchestrateur court suffit ; aucun framework ETL n’est requis à ce stade.
+**Recommended fix:** small shared preparation functions, steps
+with explicit inputs/outputs and a command that shows their order. Compute then
+validate all outputs before replacing anything. Check the expected upstream checksums.
+The prepared data stays available for ordinary offline builds.
+A short orchestrator is enough; no ETL framework is needed at this stage.
 
-### R6 — P2 : le cache fonctionne, mais fait trop de travail par note
+### R6 — P2: the cache works, but does too much work per note
 
-Références : [clé et contrôles](../../src/french_geography/build.py#L80),
-[police SVG](../../src/french_geography/cartography/__init__.py#L151),
-[police PNG](../../src/french_geography/cartography/__init__.py#L186).
+References: [key and checks](../../src/french_geography/build.py#L80),
+[SVG font](../../src/french_geography/cartography/__init__.py#L151),
+[PNG font](../../src/french_geography/cartography/__init__.py#L186).
 
-La clé inclut toutes les vues : ajouter une vue sans rapport invalide les autres
-rendus. La même dépendance contextuelle est décrite séparément dans le cache et
-le renderer. Chaque recto/verso re-vérifie les fichiers déjà vérifiés et recopie les
-mêmes médias dans la galerie. Le SVG embarque une police entière alors que les
-images ne contiennent plus de texte ; le PNG charge aussi cette police.
+The key includes all views: adding an unrelated view invalidates the other
+renders. The same context dependency is described separately in the cache and
+the renderer. Each front/back re-checks files already checked and copies the
+same media into the gallery again. The SVG embeds a whole font even though the
+images no longer contain text; the PNG also loads this font.
 
-**Mesures locales, pas un benchmark universel :** pour 1 014 cartes et 326 médias
-PNG distincts, un passage en cache chaud a effectué 2 684 lectures de médias,
-soit 1 069,8 Mio, en 0,79 s sur ce poste. Les 326 SVG actifs occupent 208,8 Mio,
-contre 42,7 Mio de PNG. Le cache historique contient davantage de fichiers ; ces
-tailles ne sont pas celles du paquet compressé.
+**Local measurements, not a universal benchmark:** for 1,014 cards and 326 distinct PNG
+media, a warm-cache run performed 2,684 media reads,
+that is 1,069.8 MiB, in 0.79 s on this machine. The 326 active SVGs take 208.8 MiB,
+against 42.7 MiB of PNG. The historical cache holds more files; these
+sizes are not those of the compressed package.
 
-**Correction recommandée :** construire d’abord les demandes de rendu uniques,
-vérifier/copier chaque média une fois par exécution, inclure seulement la vue et son
-encart dans les dépendances, supprimer le chemin texte/police devenu inutile. Les
-images doivent continuer à être nommées par empreinte. Différer parallélisation et
-index spatial tant qu’une mesure ne justifie pas leur complexité.
+**Recommended fix:** first build the unique render requests,
+check/copy each media file once per run, include only the view and its
+inset in the dependencies, remove the text/font path that is no longer needed. The
+images must still be named by checksum. Put off parallelism and a
+spatial index as long as no measurement justifies their complexity.
 
-### R7 — P2 : renforcer les contrats et les tests des ajouts
+### R7 — P2: strengthen the contracts and the tests for additions
 
-Références : [registre de sources](../../src/french_geography/project.py#L26),
-[validation finale](../../src/french_geography/project.py#L88),
-[fixture de paquet](../../tests/test_project.py#L25).
+References: [source registry](../../src/french_geography/project.py#L26),
+[final validation](../../src/french_geography/project.py#L88),
+[package fixture](../../tests/test_project.py#L25).
 
-Le registre de sources est un dictionnaire peu typé. La détection des doublons
-s’appuie sur `layers`, qui n’enregistre pas les références non géographiques : deux
-sources `kind: reference` portant le même ID sont acceptées. Ce cas a été reproduit.
-Le thème, la cohérence cible/couche et les dépendances contextuelles ne sont pas
-tous vérifiés avant export. Les scénarios d’import et les préparateurs ne sont pas
-couverts de bout en bout par la CI actuelle.
+The source registry is a loosely typed dictionary. Duplicate detection
+relies on `layers`, which does not record non-geographic references: two
+`kind: reference` sources with the same ID are accepted. This case was reproduced.
+The theme, the target/layer consistency and the context dependencies are not
+all checked before export. The import scenarios and the preparers are not
+covered end to end by the current CI.
 
-Les tests existants ont une vraie valeur ; toutefois le test appelé
-`test_offline_package_contains_all_notes_and_media` utilise les seules identifications
-hydrographiques. Un autre couvre un échantillon de départements. Cela ne constitue
-pas une couverture automatique de tous les thèmes d’export.
+The existing tests have real value; however the test named
+`test_offline_package_contains_all_notes_and_media` uses only the hydrography
+identifications. Another one covers a sample of departments. This is
+not automatic coverage of all the export themes.
 
-**Correction recommandée :** schéma de source avec registre d’IDs indépendant,
-validation des thèmes/couches/relations avant rendu, un export multithème minimal
-hors ligne et tests ciblés de régénération. Ajouter aux tests les cas R1/R2/R3 au
-moment de leur correction, sans remplir la suite de tests qui recopient chaque YAML.
+**Recommended fix:** a source schema with an independent ID registry,
+validation of themes/layers/relations before rendering, a minimal offline multi-theme
+export and targeted regeneration tests. Add the R1/R2/R3 cases to the tests
+when they are fixed, without filling the suite with tests that copy each YAML.
 
-### R8 — P2 : rendre visibles les changements d’inventaire et d’identité
+### R8 — P2: make inventory and identity changes visible
 
-Références : [exclusion des réponses contenues dans les questions](../../src/french_geography/generate.py#L165),
-[GUID et export](../../src/french_geography/build.py#L20),
-[conventions actuelles](../ANKI_IDS.md).
+References: [excluding answers contained in the questions](../../src/french_geography/generate.py#L165),
+[GUID and export](../../src/french_geography/build.py#L20),
+[current conventions](../ANKI_IDS.md).
 
-Les identités sont correctement fondées sur des clés stables. Mais l’inventaire dépend
-de conditions éditoriales : modifier un nom ou une qualification peut faire apparaître
-ou disparaître une relation. Une exclusion par sous-chaîne ne prouve pas toujours
-qu’une question divulgue sa réponse. Les mises à jour de paquet ne retirent pas les
-anciennes notes de la collection ; cela exige une politique explicite.
+Identities are correctly based on stable keys. But the inventory depends
+on editorial conditions: changing a name or a qualifier can make a relation appear
+or disappear. A substring exclusion does not always prove
+that a question gives away its answer. Package updates do not remove
+old notes from the collection; this calls for an explicit policy.
 
-**Correction recommandée :** inventaire des notes et résumé des ajouts/retraits par
-build/release, motifs d’exclusion explicites, tests de conservation d’IDs et de mise
-à jour. Tout changement d’algorithme doit maintenir les IDs déjà diffusés ; ne pas
-renommer `villes-chefs-lieux` juste pour harmoniser son nom technique.
+**Recommended fix:** a note inventory and a summary of additions/removals per
+build/release, explicit exclusion reasons, tests for ID preservation and for
+updates. Any algorithm change must keep the IDs already published; do not
+rename `villes-chefs-lieux` just to harmonise its technical name.
 
-## Ce qui doit rester simple
+## What must stay simple
 
-- Conserver Python, YAML et GeoJSON ; aucun serveur ni base de données nécessaire.
-- Garder la séparation rendu/export et la génération en mémoire.
-- Mutualiser les invariants techniques, pas les détails métier qui diffèrent réellement.
-- Déplacer la variabilité fréquente dans les données, sans fabriquer un langage de règles.
-- Conserver un lecteur de catalogues canonique et quelques fonctions de préparation.
-- Prioriser la sécurité des modifications éditoriales avant les optimisations de vitesse.
+- Keep Python, YAML and GeoJSON; no server or database needed.
+- Keep rendering separate from export, and generation in memory.
+- Share the technical invariants, not the domain details that really differ.
+- Move frequent variation into the data, without building a rule language.
+- Keep one canonical catalogue reader and a few preparation functions.
+- Put the safety of editorial changes before speed optimisations.
 
-## Ordre de consolidation proposé
+## Proposed consolidation order
 
-1. **Correctifs de logique :** propagation de couche (R3), validation des thèmes et
-   doublons de sources (partie de R7). Petits changements avec tests de régression.
-2. **Source de vérité :** catalogues canoniques, relations par IDs, revue liée au
-   contenu et préparateurs non destructifs (R1/R2). C’est le gain DRY principal.
-3. **Ajout de thème :** registre de decks/couches/attributions et gabarits de relation
-   (R4). Faire passer les séries existantes par ces mêmes contrats.
-4. **Préparation reproductible :** étapes explicites, sorties validées, fonctions
-   partagées, test d’une régénération complète (R5).
-5. **Cache et maintenance :** demandes uniques, suppression des polices inutiles,
-   inventaire des notes et couverture multithème (R6/R7/R8).
+1. **Logic fixes:** layer propagation (R3), theme validation and
+   duplicate sources (part of R7). Small changes with regression tests.
+2. **Source of truth:** canonical catalogues, relations by IDs, review tied to
+   content and non-destructive preparers (R1/R2). This is the main DRY gain.
+3. **Adding a theme:** registry of decks/layers/attributions and relation templates
+   (R4). Route the existing series through these same contracts.
+4. **Reproducible preparation:** explicit steps, validated outputs, shared
+   functions, a test of a full regeneration (R5).
+5. **Cache and maintenance:** unique requests, removal of unneeded fonts,
+   note inventory and multi-theme coverage (R6/R7/R8).
 
-À chaque étape : mêmes IDs, mêmes réponses sauf correction volontaire documentée,
-aucune perte d’historique à l’import, build hors ligne et crédits exacts. La revue
-ne constitue pas une réécriture automatique du moteur : les refactorings restent
-à réaliser après accord sur leur ordre.
+At each step: same IDs, same answers except for a deliberate, documented fix,
+no loss of history on import, offline build and exact credits. The review
+is not an automatic rewrite of the engine: the refactorings are still
+to be done once their order is agreed.
 
-## Compatibilité Deck Manager et limites de validation
+## Deck Manager compatibility and validation limits
 
-Le contrôle complémentaire est détaillé dans [DECK_MANAGER.md](../DECK_MANAGER.md).
-Il utilise le code réel de Deck Manager, pas une réimplémentation de ses règles.
-Les 67 tests de son checkout `b58df24ee3c3a0851ba04dae466f1ce334f59811` passent.
+The additional check is detailed in [DECK_MANAGER.md](../DECK_MANAGER.md).
+It uses the real Deck Manager code, not a reimplementation of its rules.
+The 67 tests of its checkout `b58df24ee3c3a0851ba04dae466f1ce334f59811` pass.
 
-Un test isolé avec le backend Anki 26.9.3 a importé les 1 014 notes, puis modifié
-une question dans un second paquet et réimporté. Le nombre de notes et cartes reste
-1 014, l’identité de la note est conservée, ainsi qu’un enregistrement de révision
-synthétique et les valeurs de planification de test. Aucune collection utilisateur
-n’a été ouverte. Ce test n’est pas une validation des dialogues de l’add-on ni du mobile.
+An isolated test with the Anki 26.9.3 backend imported the 1,014 notes, then changed
+a question in a second package and reimported. The number of notes and cards stays
+1,014, the note identity is kept, as well as a synthetic review record
+and the test scheduling values. No user collection
+was opened. This test does not validate the add-on dialogs or mobile.
 
-Les contrôles GitHub distants et l’installation depuis une vraie release restent
-à vérifier après publication. Le dépôt a été configuré et `main` poussé à la demande
-de l’auteur pendant cette revue. La publication d’une release n’a pas été demandée.
+The remote GitHub checks and installation from a real release are still
+to be verified after publication. The repository was configured and `main` pushed at the
+author's request during this review. Publishing a release was not requested.
 
-## État après préparation de la distribution
+## Status after preparing the distribution
 
-Les sept tests du contrat de workflow portent le contrôle local à **57 tests réussis**.
-Le script Deck Manager passe contre la révision épinglée avec le paquet réel ; GitHub
-est simulé dans ce test. La vérification distante confirme que le nouveau dépôt est
-public. Le workflow de publication et son chemin d’artefact sont contrôlés, sans
-création de tag ni de release. Les constats R1 à R8 restent des travaux de consolidation,
-à l’exception des contrôles de distribution déjà ajoutés.
+The seven workflow contract tests bring the local check to **57 passing tests**.
+The Deck Manager script passes against the pinned revision with the real package; GitHub
+is simulated in this test. The remote check confirms that the new repository is
+public. The publishing workflow and its artifact path are checked, with no
+tag or release created. Findings R1 to R8 remain consolidation work,
+except for the distribution checks already added.
 
-Une cible de séparation possible, à faire évoluer progressivement :
+A possible separation target, to evolve step by step:
 
 ```mermaid
 flowchart LR
-    S[Sources épinglées] --> P[Préparation géographique]
-    P --> G[Géométries normalisées]
-    C[Catalogues canoniques et relations] --> V[Validation et génération des notes]
-    R[Règles de questions] --> V
+    S[Pinned sources] --> P[Geographic preparation]
+    P --> G[Normalised geometries]
+    C[Canonical catalogues and relations] --> V[Validation and note generation]
+    R[Question rules] --> V
     G --> V
-    V --> M[Demandes de rendu uniques]
-    L[Couches, vues et attributions] --> M
-    M --> E[Galerie et paquet Anki]
+    V --> M[Unique render requests]
+    L[Layers, views and attributions] --> M
+    M --> E[Gallery and Anki package]
     V --> E
-    E --> D[Release versionnée et Deck Manager]
+    E --> D[Versioned release and Deck Manager]
 ```
 
-Ce diagramme décrit la direction recommandée, pas un refactoring déjà réalisé.
+This diagram describes the recommended direction, not a refactoring already done.

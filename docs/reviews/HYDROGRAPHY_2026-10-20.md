@@ -1,16 +1,16 @@
-# Revue des explications hydrographiques — 20 octobre 2026
+# Review of the hydrography explanations — 20 October 2026
 
-Les 18 explications ont une référence factuelle propre, distincte de la source des
-tracés Natural Earth. Le CSV voisin conserve le texte vérifié, les références et
-les limites cartographiques. Le statut et la date figurent aussi dans le catalogue.
+Each of the 18 explanations has its own factual reference, separate from the
+Natural Earth source of the river lines. The CSV next to it keeps the checked text,
+the references and the cartographic limits. The status and date are also in the catalogue.
 
-Les textes restent des résumés originaux, sans citation copiée. La revue porte sur
-les affirmations affichées, pas sur une garantie de précision métrique des tracés.
-Les mentions des tronçons partiels du Rhin et de la Saône viennent de l’examen des
-GeoJSON locaux, et non de l’encyclopédie.
+The texts remain original summaries, with no copied quotation. The review covers
+the claims shown on the cards, not a guarantee that the lines are metrically precise.
+The notes on the partial sections of the Rhine and the Saône come from examining the
+local GeoJSON files, not from the encyclopedia.
 
-Modifications : références précises pour Loire, Seine et Rhône ; confluences et
-origines reformulées pour Ariège, Dordogne, Garonne, Meuse, Sègre, Tarn et Vienne.
-Les formulations sont volontairement courtes : aucune mesure ou statistique variable
-n’a été ajoutée. Les autres explications ont été conservées avec une référence
-qui couvre leur contenu. Les GUID et géométries existants n’ont pas été changés.
+Changes: precise references for the Loire, Seine and Rhône; confluences and
+sources reworded for the Ariège, Dordogne, Garonne, Meuse, Sègre, Tarn and Vienne.
+The wording is deliberately short: no measurement or changing statistic
+was added. The other explanations were kept, with a reference
+that covers their content. The existing GUIDs and geometries were not changed.

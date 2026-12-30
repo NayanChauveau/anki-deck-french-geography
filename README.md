@@ -2,6 +2,9 @@
 
 [![Follow on Engrami](https://engrami.app/badge/nayan/french-geography.svg)](https://engrami.app/en/d/nayan/french-geography)
 
+You can also [follow this deck on Engrami](https://engrami.app/en/d/nayan/french-geography)
+to see its page, its changes and new versions.
+
 Learn to place French rivers, departments, cities and landscapes on a map — and
 remember them with Anki. **Over 1,000 cards**, available as complete English and
 French editions, with maps included in every package.
@@ -121,4 +124,11 @@ in `locales/`, and prepared geography in `geo/features/`. To learn how to extend
 the deck, see [cartography](docs/CARTOGRAPHY.md),
 [localization](docs/LOCALIZATION.md), [stable Anki IDs](docs/ANKI_IDS.md),
 [distribution](docs/DECK_MANAGER.md) and the [roadmap](docs/ROADMAP.md).
-Most detailed working documents are currently in French.
+
+## Licence
+
+Each geographic dataset keeps its own licence, recorded with its source and changes in
+[the source registry](geo/sources.yml); each card lists its sources on the back.
+The bundled Noto Sans font is under the [SIL Open Font License 1.1](assets/fonts/README.md).
+A licence for the code and editorial content has not been chosen yet
+(see the [roadmap](docs/ROADMAP.md)).

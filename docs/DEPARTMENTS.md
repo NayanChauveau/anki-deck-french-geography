@@ -1,87 +1,87 @@
-# Départements : nom, numéro et position
+# Departments: name, number and position
 
-Le catalogue `catalog/departments.yml` contient 101 objets (96 métropolitains et les
-cinq DROM du référentiel). Chaque objet possède un identifiant géographique,
-un code départemental **texte**, un nom et, au besoin, une vue particulière.
-La géométrie est séparée, dans `geo/features/departments.geojson`, sous le même ID.
-Les codes conservent leurs zéros (`01`), leurs lettres (`2A`, `2B`) et les trois
-chiffres ultramarins (`971`, `972`, `973`, `974`, `976`).
+The catalogue `catalog/departments.yml` contains 101 objects (96 in metropolitan France and the
+five DROM of the reference data). Each object has a geographic identifier,
+a **text** department code, a name and, when needed, a specific view.
+The geometry is kept separately, in `geo/features/departments.geojson`, under the same ID.
+Codes keep their leading zeros (`01`), their letters (`2A`, `2B`) and the three
+overseas digits (`971`, `972`, `973`, `974`, `976`).
 
-`cards/departments.yml` définit une seule règle. Les trois sens actifs sont :
+`cards/departments.yml` defines a single rule. The three active directions are:
 
-| Sens | Recto | Verso |
+| Direction | Front | Back |
 | --- | --- | --- |
-| `name-map` | Nom et carte sans surbrillance | Zone du département surlignée |
-| `map-name` | Zone surlignée, sans nom ni code | Nom du département |
-| `map-code` | Même zone surlignée, sans nom ni code | Nom et code départemental |
+| `name-map` | Name and map with no highlight | Department area highlighted |
+| `map-name` | Highlighted area, with no name or code | Department name |
+| `map-code` | Same highlighted area, with no name or code | Name and department code |
 
-Le premier sens se révise en situant mentalement ou en pointant la zone, puis en
-comparant au verso. Il n’y a pas de clic interactif ni de correction automatique.
-Les deux autres sens sont des rappels libres, avec la notation habituelle d’Anki.
-La carte du verso des trois sens garde le même cadrage que le recto.
+The first direction is reviewed by placing the area mentally or pointing at it, then
+comparing with the back. There is no interactive click and no automatic grading.
+The other two directions are free recall, with Anki's usual grading.
+The map on the back of all three directions keeps the same framing as the front.
 
-Cela produit **303 notes/cartes**, sous `Géographie française::Départements`.
-Les 18 cartes hydrographiques restent dans leur sous-deck initial.
-Les tags `direction::name-map`, `direction::map-name` et `direction::map-code`
-permettent de travailler un sens particulier.
+This produces **303 notes/cards**, under `Géographie française::Départements`.
+The 18 hydrography cards stay in their original sub-deck.
+The tags `direction::name-map`, `direction::map-name` and `direction::map-code`
+let you work on one particular direction.
 
-Trois sens supplémentaires sont implémentés mais désactivés : `name-code`,
-`code-name`, `code-map`. Pour les activer, les ajouter à `directions` dans la règle.
-Les deux premiers sont textuels : aucune image n’est générée ou embarquée pour eux.
-Le nom et le code ne doivent être saisis qu’une fois, dans le catalogue.
+Three more directions are implemented but disabled: `name-code`,
+`code-name`, `code-map`. To enable them, add them to `directions` in the rule.
+The first two are text-only: no image is generated or embedded for them.
+The name and code must be entered only once, in the catalogue.
 
-## Vues et lisibilité
+## Views and legibility
 
-Les cartes de départements montrent les limites départementales, sans le réseau
-hydrographique. Les cartes de cours d’eau gardent leur fond hydrographique sans
-les départements. Une seule cible est surlignée, et aucun nom ni numéro n’est dessiné
-sur les images des questions.
+Department cards show the department boundaries, without the river
+network. River cards keep their hydrographic background without
+the departments. Only one target is highlighted, and no name or number is drawn
+on the question images.
 
-La vue métropolitaine est partagée. Paris et la petite couronne utilisent un cadrage
-francilien avec un encart métropolitain. Les cinq DROM partagent le planisphère `world`, sans zoom ni encart.
-Les contours ultramarins restent à leurs vraies coordonnées pour apprendre
-leur situation mondiale.
+The metropolitan view is shared. Paris and the petite couronne (inner ring) use an
+Île-de-France framing with a metropolitan inset. The five DROM share the `world` map, with no zoom or inset.
+Overseas outlines stay at their real coordinates so that learners pick up
+their position in the world.
 
-## Données et reproduction
+## Data and reproduction
 
-Source : Etalab / data.gouv.fr, **Contours administratifs, millésime 2025, 1000m**,
-issu d’IGN Admin Express pour les départements. La fiche du jeu annonce la licence
+Source: Etalab / data.gouv.fr, **Contours administratifs, millésime 2025, 1000m**,
+derived from IGN Admin Express for the departments. The dataset page states the licence
 [ODbL 1.0](https://www.data.gouv.fr/datasets/contours-administratifs).
-L’URL datée, les empreintes amont et locale, et les modifications sont conservées
-dans `geo/sources.yml`. La base dérivée est distribuée dans le dépôt, sous cette
-licence ; les cartes Anki et la galerie affichent l’attribution Etalab / IGN et le lien de
-licence sous l’image, hors du SVG/PNG.
+The dated URL, the upstream and local hashes, and the changes are kept
+in `geo/sources.yml`. The derived database is distributed in the repository, under this
+licence; the Anki cards and the gallery show the Etalab / IGN attribution and the licence
+link below the image, outside the SVG/PNG.
 
-Le fichier amont comprend aussi des collectivités d’outre-mer, exclues de cette
-série départementale. Les polygones invalides sont réparés avec `make_valid` ; les
-résidus linéaires d’effondrement sont écartés. Aucune simplification supplémentaire
-n’est appliquée. Les contours au kilomètre servent au repérage pédagogique.
+The upstream file also includes overseas collectivities (collectivités d’outre-mer), excluded from this
+department series. Invalid polygons are repaired with `make_valid`; the
+linear leftovers of collapse are discarded. No further simplification
+is applied. Kilometre-level outlines are used for teaching orientation.
 
-Pour reproduire la préparation, télécharger explicitement le fichier amont du
-registre, vérifier son empreinte `upstream_sha256`, puis exécuter :
+To reproduce the preparation, explicitly download the upstream file from the
+registry, check its `upstream_sha256` hash, then run:
 
 ```sh
 uv run --frozen python scripts/prepare_departments.py /chemin/departements-1000m.geojson
 make check preview build
 ```
 
-Le script prépare les géométries, extrait le catalogue des noms/codes et met à jour
-le registre. Relire les éventuels choix de vues après cette opération.
-Le build ordinaire utilise uniquement les fichiers locaux.
+The script prepares the geometries, extracts the catalogue of names/codes and updates
+the registry. Review any view choices after this operation.
+The ordinary build uses only local files.
 
-Les identifiants Anki sont dérivés de la règle, du code et du sens, par exemple
-`fr-geo-departements-01-map-code`. Changer une question ou un cadrage ne les change pas.
+Anki identifiers are derived from the rule, the code and the direction, for example
+`fr-geo-departements-01-map-code`. Changing a question or a framing does not change them.
 
-## Ordre d’apprentissage
+## Learning order
 
-Les départements sont triés par code, avec 2A/2B entre 19 et 21, puis regroupés par
-lots de `batch_size: 10`. Pour les dix mêmes départements, la génération produit
-10 cartes « Où se situe… », puis 10 cartes demandant le nom, puis 10 demandant le
-numéro, avant de passer aux dix suivants. Le dernier lot contient un département.
-Le paquet assigne des positions croissantes aux nouvelles cartes dans chaque
-sous-deck. Les identifiants des notes restent indépendants de cet ordre.
+Departments are sorted by code, with 2A/2B between 19 and 21, then grouped in
+batches of `batch_size: 10`. For the same ten departments, generation produces
+10 « Où se situe… » (Where is…) cards, then 10 cards asking for the name, then 10 asking for the
+number, before moving on to the next ten. The last batch contains one department.
+The package assigns increasing positions to new cards in each
+sub-deck. Note identifiers stay independent of this order.
 
-Anki doit présenter les nouvelles cartes dans l’ordre de leur position, sans tirage
-aléatoire. Une réimportation met à jour les textes mais peut conserver les positions
-des cartes déjà présentes : les repositionner dans le navigateur Anki au besoin.
-Les révisions déjà programmées restent régies par l’ordonnanceur.
+Anki must show new cards in order of their position, without random
+draws. A re-import updates the texts but may keep the positions
+of cards already present: reposition them in the Anki browser if needed.
+Reviews already scheduled remain governed by the scheduler.

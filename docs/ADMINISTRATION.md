@@ -1,44 +1,44 @@
-# Régions, chefs-lieux et relations administratives
+# Regions, capitals and administrative relations
 
-Les catalogues utilisent le COG au 1er janvier 2025 : 18 régions, 101 départements et
-101 communes chefs-lieux. `data/administration/cog-2025.json` conserve les lignes
-INSEE sélectionnées. Il est vérifié par empreinte, sans être traité comme une couche
-de géométries. Les noms et codes ne sont pas inférés depuis les contours.
+The catalogues use the COG as of 1 January 2025: 18 regions, 101 departments and
+101 capital communes (chefs-lieux). `data/administration/cog-2025.json` keeps the selected
+INSEE rows. It is checked by hash, without being treated as a geometry layer.
+Names and codes are not inferred from the outlines.
 
-- `catalog/regions.yml` : code, nom, chef-lieu et vue régionale.
-- `catalog/departments.yml` : département, région et commune chef-lieu.
-- `catalog/cities.yml` : commune, département et région, réutilisés par plusieurs règles.
-- `geo/features/regions.geojson` : contours régionaux Etalab/IGN, millésime 2025, 1000m.
-- `geo/features/cities.geojson` : positions des mairies Etalab/IGN, millésime 2025.
+- `catalog/regions.yml`: code, name, capital and regional view.
+- `catalog/departments.yml`: department, region and capital commune.
+- `catalog/cities.yml`: commune, department and region, reused by several rules.
+- `geo/features/regions.geojson`: Etalab/IGN regional outlines, 2025 vintage, 1000m.
+- `geo/features/cities.geojson`: Etalab/IGN town hall positions, 2025 vintage.
 
-Les positions sont des points de repérage urbain, pas les contours des agglomérations.
-Les noms, relations et chefs-lieux sont datés de 2025 ; les villes ne sont pas une
-sélection des plus grandes populations. Les métropoles complémentaires restent
-un lot ultérieur. Les cinq DROM et leurs chefs-lieux utilisent le planisphère commun, sans zoom ni encart.
+The positions are urban reference points, not the outlines of urban areas.
+Names, relations and capitals are dated 2025; the cities are not a
+selection of the largest populations. Additional large cities (métropoles) remain
+a later batch. The five DROM and their capitals use the shared world map, with no zoom or inset.
 
-## Cartes générées
+## Generated cards
 
-Les règles de `cards/regions.yml` et `cards/cities.yml` produisent 148 cartes régionales
-et 401 cartes urbaines. Les questions incluent la reconnaissance et la localisation,
-région → chef-lieu, département → région, département → chef-lieu et ville → département.
-Les questions dont le libellé contient déjà toute la réponse sont exclues. Les noms
-et codes sont saisis une fois ; les réponses textuelles n’embarquent aucune image.
+The rules in `cards/regions.yml` and `cards/cities.yml` produce 148 region cards
+and 401 city cards. The questions include recognition and location,
+region → capital, department → region, department → capital and city → department.
+Questions whose wording already contains the whole answer are excluded. Names
+and codes are entered once; text answers embed no image.
 
-Les cartes de position sont groupées par lots de dix, avec les localisations puis
-les reconnaissances. Un dernier lot de moins de cinq objets est fusionné avec le
-précédent, pour qu’une carte ne suive jamais directement son sens inverse ; les cours
-d’eau suivent la même règle (dix identifications, puis les dix localisations). Le même point ou polygone est réutilisé entre les sens. Les
-références sont accessibles dans le verso Anki et la galerie.
+Position cards are grouped in batches of ten, with the locations first, then
+the recognitions. A last batch of fewer than five objects is merged with the
+previous one, so that a card never directly follows its reverse; rivers follow
+the same rule (ten identifications, then the ten locations). The same point or polygon is reused across directions. The
+references are available on the Anki back side and in the gallery.
 
-## Provenance et reproduction
+## Provenance and reproduction
 
-Le registre `geo/sources.yml` contient les URL, versions, licences et empreintes.
-Le COG est sous Licence Ouverte 2.0 (Source : Insee, 2025). Les contours régionaux
-et positions des mairies proviennent du jeu Etalab déclaré sous ODbL 1.0.
-Leur attribution est affichée en HTML sous les images. Les bases dérivées restent
-fournies dans le dépôt avec les transformations documentées.
+The registry `geo/sources.yml` holds the URLs, versions, licences and hashes.
+The COG is under Licence Ouverte 2.0 (Source: Insee, 2025). The regional outlines
+and town hall positions come from the Etalab dataset declared under ODbL 1.0.
+Their attribution is shown in HTML below the images. The derived databases are still
+provided in the repository, with the transformations documented.
 
-Préparation hors build, après acquisition explicite des fichiers du registre :
+Preparation outside the build, after explicitly acquiring the registry files:
 
 ```sh
 uv run --frozen python scripts/prepare_administration.py \
@@ -49,25 +49,25 @@ uv run --frozen python scripts/prepare_administration.py \
   /chemin/mairies.geojson
 ```
 
-Le script exclut les COM du catalogue régional, répare les polygones invalides et
-réduit les propriétés géographiques aux IDs. Les clés de liaison et les noms restent
-dans les catalogues. La préparation départementale initiale peut être suivie de cette
-étape pour restaurer les champs région et chef-lieu. Aucun accès réseau au build.
+The script excludes the COM from the regional catalogue, repairs invalid polygons and
+reduces the geographic properties to IDs. The join keys and names stay
+in the catalogues. The initial department preparation can be followed by this
+step to restore the region and capital fields. No network access during the build.
 
-Les tests vérifient les relations avec les tables COG, les chefs-lieux de Normandie
-et de Bourgogne-Franche-Comté, la couverture des points et régions et la stabilité
-des anciennes notes. L’affichage dans chaque client Anki reste une validation réelle
-à distinguer de ces contrôles automatiques.
+The tests check the relations against the COG tables, the capitals of Normandie
+and Bourgogne-Franche-Comté, the coverage of points and regions, and the stability
+of older notes. Display in each Anki client remains a real-world validation,
+separate from these automatic checks.
 
-## Sélection urbaine complémentaire du 21 octobre 2026
+## Additional city selection of 21 October 2026
 
-Douze repères éditoriaux s’ajoutent aux 101 chefs-lieux : Antibes, Cannes,
+Twelve editorial landmarks are added to the 101 capitals: Antibes, Cannes,
 Aix-en-Provence, Brest, Saint-Malo, Reims, Roubaix, Tourcoing, Mulhouse,
-Villeurbanne, Le Havre et Saint-Denis (Seine-Saint-Denis). Il ne s’agit pas d’un
-classement de population. La sélection et les codes COG sont dans
-`catalog/additional-cities.yml`, réutilisés par la préparation administrative.
-Les 113 points restent des mairies 2025, sans prétendre représenter les agglomérations.
+Villeurbanne, Le Havre and Saint-Denis (Seine-Saint-Denis). This is not a
+population ranking. The selection and the COG codes are in
+`catalog/additional-cities.yml`, reused by the administrative preparation.
+The 113 points remain 2025 town halls, without claiming to represent urban areas.
 
-Les questions précisent « Île-de-France » ou « océan Indien » pour les deux
-Saint-Denis ; ces indications évitent de divulguer le département dans une question
-ville → département. Le Saint-Denis francilien partage le cadrage local parisien.
+The questions specify « Île-de-France » or « océan Indien » (Indian Ocean) for the two
+Saint-Denis; these hints avoid giving away the department in a
+city → department question. The Saint-Denis in Île-de-France shares the local Paris framing.

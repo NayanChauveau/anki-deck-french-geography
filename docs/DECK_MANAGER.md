@@ -1,102 +1,102 @@
-# Distribution et compatibilité Deck Manager
+# Distribution and Deck Manager compatibility
 
-État vérifié le 21 octobre 2026, avec le code réel de
-[anki-deck-manager](https://github.com/NayanChauveau/anki-deck-manager), révision
+State checked on 21 October 2026, against the actual code of
+[anki-deck-manager](https://github.com/NayanChauveau/anki-deck-manager), revision
 `b58df24ee3c3a0851ba04dae466f1ce334f59811`.
 
-## Contrat
+## Contract
 
-Deck Manager suit un fichier `.apkg` dans les releases stables d’un dépôt GitHub public.
-Les noms définitifs sont `french-geography-en.apkg` et `french-geography-fr.apkg`.
-Chaque changement publié
-utilise une nouvelle version `vX.Y.Z`. Il compare les tags, sans comparer le contenu
-lorsque le tag est identique. `latest-main` et les liens vers une page de dépôt ou
-vers `releases/latest` ne sont pas des liens d’installation acceptés.
+Deck Manager follows an `.apkg` file in the stable releases of a public GitHub repository.
+The final names are `french-geography-en.apkg` and `french-geography-fr.apkg`.
+Each published change
+uses a new `vX.Y.Z` version. It compares tags, without comparing the content
+when the tag is the same. `latest-main` and links to a repository page or
+to `releases/latest` are not accepted install links.
 
-Le lien d’installation aura la forme suivante, **après publication de cette version** :
+The install link will have the following form, **once this version is published**:
 
 ```text
 https://github.com/NayanChauveau/anki-deck-french-geography/releases/download/vX.Y.Z/french-geography-en.apkg
 https://github.com/NayanChauveau/anki-deck-french-geography/releases/download/vX.Y.Z/french-geography-fr.apkg
 ```
 
-`vX.Y.Z` est un emplacement à remplacer, pas une release disponible. Le dépôt est public. La CI est désormais configurée pour publier automatiquement
-la prochaine version stable après chaque push validé sur `main`.
+`vX.Y.Z` is a placeholder to replace, not an available release. The repository is public. CI is now set up to automatically publish
+the next stable version after each validated push to `main`.
 
-## Vérifié localement
+## Checked locally
 
-- Paquet courant : 1 014 notes/cartes, neuf sous-decks, 326 médias embarqués.
-- Taille : 46 143 943 octets lors du test ; inférieure à la limite par défaut
-  de 536 870 912 octets de Deck Manager.
-- Parseur d’URL, lecture de métadonnées et reconnaissance du nom d’asset.
-- Label « Géographie française », détection d’une nouvelle version et absence de
-  proposition de mise à jour pour un tag inchangé.
-- Rejet du tag `latest-main`.
-- Téléchargement simulé du vrai paquet avec le transport injectable de l’add-on :
-  taille contrôlée et contenu final identique par SHA-256.
-- Les 67 tests de Deck Manager passent sur cette révision.
-- Import puis mise à jour d’une question dans une collection temporaire via le
-  backend Anki 26.9.3 : toujours 1 014 notes/cartes, même identité, conservation d’un
-  historique synthétique et de valeurs de planification de test. La collection
-  personnelle de l’auteur n’a pas été touchée.
+- Current package: 1,014 notes/cards, nine sub-decks, 326 embedded media files.
+- Size: 46,143,943 bytes at test time; below Deck Manager's default limit
+  of 536,870,912 bytes.
+- URL parser, metadata reading and asset name recognition.
+- Label « Géographie française », detection of a new version and no
+  update offer for an unchanged tag.
+- Rejection of the `latest-main` tag.
+- Simulated download of the real package with the add-on's injectable transport:
+  size checked and final content identical by SHA-256.
+- Deck Manager's 67 tests pass on this revision.
+- Import, then update of a question, in a temporary collection through the
+  Anki 26.9.3 backend: still 1,014 notes/cards, same identity, a synthetic
+  history and test scheduling values kept. The author's personal
+  collection was not touched.
 
-Test reproductible du contrat, avec un checkout local de l’add-on :
+Reproducible contract test, with a local checkout of the add-on:
 
 ```sh
 uv run --frozen python scripts/check_deck_manager.py --deck-manager /chemin/vers/anki-deck-manager
 ```
 
-La commande utilise le code de cet add-on et le paquet déjà construit. GitHub est
-simulé, donc elle ne nécessite ni réseau ni Anki ouvert. Ce contrôle est ajouté à la
-CI contre la révision épinglée. Actualiser cette révision demande de rejouer le test.
+The command uses this add-on's code and the package already built. GitHub is
+simulated, so it needs neither network nor a running Anki. This check is added to
+CI against the pinned revision. Updating that revision requires running the test again.
 
-## Publication automatique sur main
+## Automatic publication on main
 
-Comme sur WSET 3, `.github/workflows/deck.yml` teste et construit le paquet sur les
-pull requests et les pushes de `main`. Sur un push de `main` uniquement, le job
-`release` attend le succès de ces contrôles, récupère leur artefact et publie le
-paquet exact construit depuis ce commit.
+As in WSET 3, `.github/workflows/deck.yml` tests and builds the package on
+pull requests and pushes to `main`. On a push to `main` only, the
+`release` job waits for these checks to succeed, fetches their artifact and publishes the
+exact package built from that commit.
 
-Les publications sont sérialisées. `scripts/publish_release.py` lit les tags et les
-releases existants : la première version est `v0.1.0`, puis le numéro de patch du
-plus grand numéro stable est incrémenté (`v0.1.9` → `v0.1.10`). Les tags non conformes,
-comme `latest-main`, sont ignorés. Une erreur de lecture GitHub interrompt la
-publication ; elle ne déclenche pas un retour au numéro initial.
+Publications are serialised. `scripts/publish_release.py` reads the existing tags and
+releases: the first version is `v0.1.0`, then the patch number of the
+highest stable number is incremented (`v0.1.9` → `v0.1.10`). Non-conforming tags,
+such as `latest-main`, are ignored. A GitHub read error stops the
+publication; it does not trigger a fallback to the initial number.
 
-Chaque release conserve les deux noms de fichiers définis dans
-`src/french_geography/distribution.py`, avec un label propre à chaque langue.
-Elle cible le SHA vérifié par la CI et devient la release stable la plus récente.
-Une release existante n’est jamais remplacée. Une pull request ne publie rien.
-Aucun tag manuel n’est nécessaire pour une publication normale.
+Each release keeps the two file names defined in
+`src/french_geography/distribution.py`, with a label specific to each language.
+It targets the SHA verified by CI and becomes the most recent stable release.
+An existing release is never replaced. A pull request publishes nothing.
+No manual tag is needed for a normal publication.
 
-La preuve de publication distante et le lien d’installation seront consignés ici
-après le premier passage réussi. Le dialogue d’import de l’add-on reste distinct des
-tests locaux de contrat et du backend Anki.
+Proof of the remote publication and the install link will be recorded here
+after the first successful run. The add-on's import dialog remains separate from the
+local contract tests and the Anki backend.
 
-## Identités et mises à jour
+## Identities and updates
 
-Les GUID, IDs de modèles et IDs de decks restent ceux de `ANKI_IDS.md`. Deck Manager
-ouvre le dialogue d’import standard : les options d’import d’Anki restent celles de
-l’utilisateur. Le test de mise à jour emploie la mise à jour des notes activée et
-l’import de planification désactivé. Il ne prouve pas que toutes les combinaisons
-possibles des options conservent le même comportement.
+GUIDs, model IDs and deck IDs remain those in `ANKI_IDS.md`. Deck Manager
+opens the standard import dialog: Anki's import options remain the
+user's own. The update test uses note updating enabled and
+scheduling import disabled. It does not prove that every possible combination
+of options keeps the same behaviour.
 
-Une note absente d’un nouveau paquet n’est pas supprimée automatiquement. Les
-retraits et suspensions devront suivre une politique explicite ; ne pas changer les
-identifiants pour résoudre un problème de présentation ou d’ordre.
+A note missing from a new package is not deleted automatically.
+Removals and suspensions will have to follow an explicit policy; do not change
+identifiers to fix a presentation or ordering problem.
 
-## Transition bilingue minimale
+## Minimal bilingual transition
 
-La release automatique `v0.1.0` a été publiée avec succès depuis le commit `7fd154d`.
-Elle utilisait l’ancien fichier unique `french-geography.apkg`. À la demande de l’auteur,
-les noms sont désormais figés avec les suffixes `-en` et `-fr` ; aucune troisième copie
-n’est publiée. Si cet ancien fichier a été suivi dans Deck Manager, remplacer son suivi
-par le lien versionné du nouveau fichier français. Les identités des notes françaises
-sont conservées : le renommage de fichier ne recrée pas les notes.
+The automatic release `v0.1.0` was published successfully from commit `7fd154d`.
+It used the old single file `french-geography.apkg`. At the author's request,
+the names are now fixed with the `-en` and `-fr` suffixes; no third copy
+is published. If that old file was followed in Deck Manager, replace its tracking
+with the versioned link of the new French file. The French note identities
+are kept: renaming the file does not recreate the notes.
 
-Lors du premier pilote bilingue, `make build` produisait une carte Loire en anglais
-et 1 014 cartes en français, avec des identités isolées. Cette étape a depuis été
-remplacée dans l’arbre de travail par les éditions complètes décrites ci-dessous.
+During the first bilingual pilot, `make build` produced one Loire card in English
+and 1,014 cards in French, with isolated identities. This step has since been
+replaced in the working tree by the complete editions described below.
 
 ## Complete editions and future languages
 
